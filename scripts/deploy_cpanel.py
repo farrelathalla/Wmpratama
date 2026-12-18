@@ -108,7 +108,9 @@ def build_zip():
         sys.exit("out/ is missing or incomplete: run npm run build:static first")
     path = os.path.join(tempfile.gettempdir(), "wmp-deploy.zip")
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
-        for root, _, files in os.walk("out"):
+        for root, dirs, files in os.walk("out"):
+            if root == "out" and "uploads" in dirs:
+                dirs.remove("uploads")  # local test uploads; the server's own uploads/ stays as it is
             for f in files:
                 full = os.path.join(root, f)
                 z.write(full, os.path.relpath(full, "out").replace(os.sep, "/"))
