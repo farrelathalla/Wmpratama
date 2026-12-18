@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { firstParagraph, type NavLink, type Page } from "@/lib/content";
 import SubVisual from "./SubVisual";
+import TrainerNote, { type Note } from "./TrainerNote";
 
-type Props = { section: string; href: string; title: string; intro: string; pages: Page[]; siblings: NavLink[] };
+type Props = { section: string; href: string; title: string; intro: string; pages: Page[]; siblings: NavLink[]; note?: Note };
 
-export default function IndexPage({ section, href, title, intro, pages, siblings }: Props) {
+export default function IndexPage({ section, href, title, intro, pages, siblings, note }: Props) {
   return (
     <>
       <SubVisual section={section} sectionHref={href} current={title} siblings={siblings} />
@@ -13,6 +14,7 @@ export default function IndexPage({ section, href, title, intro, pages, siblings
           <h1 data-reveal>{title}</h1>
           <p data-reveal>{intro}</p>
         </div>
+        {note && <TrainerNote note={note} />}
         <ul className="feature-list">
           {pages.map((p) => (
             <li key={p.slug} data-reveal>

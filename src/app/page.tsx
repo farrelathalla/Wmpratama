@@ -8,10 +8,10 @@ import { ArrowRight } from "@/components/Icons";
 import { ABOUT, CATEGORIES, categoryLabel, firstParagraph, gallery, heroImages, posts, products, services, SITE, training } from "@/lib/content";
 
 const slides: HeroSlide[] = [
-  { title: "Let's Make Zero Accidents", desc: "Toxic and flammable gas safety since 2012.", image: heroImages[0] },
-  { title: "Gas Detection Equipment", desc: "Portable, fixed and sampling detectors for hazardous areas.", image: heroImages[1] },
-  { title: "Safety Training Facility", desc: "Confined Space, Authorized Gas Tester and H2S Safety Awareness.", image: heroImages[2] },
-  { title: "Industrial Services", desc: "Fabrication, Chemical Cleaning and Rental Welding Chamber.", image: heroImages[3] },
+  { title: "Electrical and Instruments", desc: "Fire and Gas detector unit installation, test and commissioning.", image: heroImages[0] },
+  { title: "Industrial Gas Detector", desc: "Fixed and portable gas detector.", image: heroImages[1] },
+  { title: "Safety Training", desc: "Confined Space, Authorized Gas Tester, H2S safety awareness.", image: heroImages[2] },
+  { title: "Industrial Services", desc: "Spool Pipe fabrication, Rental Pressurized Welding Chamber, Chemical cleaning.", image: heroImages[3] },
 ];
 
 export default function HomePage() {

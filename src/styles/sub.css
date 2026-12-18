@@ -294,3 +294,13 @@
   .contact-info li { grid-template-columns: 2.2rem 9.6rem 1fr; gap: 1rem; padding: 1.6rem 0; }
   .map { margin-top: 4.8rem; }
 }
+
+/* Training selling point (expert, in-house trainer) */
+.trainer-note { display: flex; align-items: center; gap: 3.2rem; max-width: 128rem; margin: -3rem auto 9rem; padding: 3.6rem 4.4rem; background: var(--panel); border-left: 0.6rem solid var(--color2); font-family: var(--font-pre); }
+.trainer-note .label { flex: none; padding: 0.7rem 1.4rem; border-radius: 0.5rem; background: var(--color2); color: var(--black); font-size: var(--small); font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
+.trainer-note p { font-size: max(2.4rem, 16px); font-weight: 500; line-height: 1.45; letter-spacing: -0.04rem; color: var(--white); }
+.trainer-note.is-compact { flex-direction: column; align-items: flex-start; gap: 1.4rem; margin: 2.4rem 0 0; padding: 2.4rem 2.8rem; background: rgba(255, 255, 255, 0.06); }
+.trainer-note.is-compact p { font-size: max(2rem, 15px); }
+@media (max-width: 768px) {
+  .trainer-note { flex-direction: column; align-items: flex-start; gap: 1.4rem; margin: -1rem 0 5rem; padding: 2.4rem; }
+}

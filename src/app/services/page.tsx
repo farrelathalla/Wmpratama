@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import IndexPage from "@/components/sub/IndexPage";
 import { services } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Services", description: "Fabrication, chemical cleaning and rental welding chamber services from WMP." };
+export const metadata: Metadata = { title: "Services", description: "Spool pipe fabrication, chemical cleaning and pressurized welding chamber services from WMP." };
 
 export default function ServicesPage() {
   return (

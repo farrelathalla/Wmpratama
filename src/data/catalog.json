@@ -758,34 +758,46 @@
  ],
  "services": [
   {
-   "slug": "fabrication",
+   "slug": "spool-pipe-fabrication",
+   "formerSlugs": [
+    "fabrication"
+   ],
    "oldSlug": "services-fabrication-4789063",
-   "name": "Fabrication",
+   "name": "Spool Pipe Fabrication",
    "images": [
     "/images/services/fabrication-2.webp",
     "/images/services/fabrication-1.webp"
    ],
    "blocks": [
     {
-     "type": "p",
-     "text": "What is Fabrication?"
+     "type": "h",
+     "text": "What is Spool Pipe Fabrication?"
     },
     {
      "type": "p",
-     "text": "Fabrication is the action or process of manufacturing or inventing something."
+     "text": "Spool pipe fabrication carbon and stainless steel happens after engineering/isometric drawings are issued for construction. It is typically done for large or complex piping systems in oil and gas, chemical, power, or industrial plants."
+    },
+    {
+     "type": "h",
+     "text": "Standards"
     },
     {
      "type": "p",
-     "text": "Fabrication is using processes to create component parts can be use to make product or structure. As well as the process of constructing an item from standardised parts."
+     "text": "Fabrication per ASME B31.3 for process piping. Welding qualified to ASME Section IX (WPS / PQR / WPQ on file). 100% visual inspection on every weld; selective radiographic test (RT) per project category; dye-penetrant test (PT) on critical joints and stainless welds."
+    },
+    {
+     "type": "h",
+     "text": "Material range"
     },
     {
      "type": "p",
-     "text": "Example of fabrication is Steel. Steel will go through a fabrication process first before becoming a tool with a new function, such as becoming a steel frame."
+     "text": "Carbon steel (A106 Gr B, A53), stainless (SS304L / SS316L), duplex (UNS S32205) for chloride service, and HDPE / PP for non-metallic chemical lines. Flange standards: ANSI 150# / 300# / 600# raised face, or DIN PN10 / 16 / 25, with bolt-up hardware to match."
     }
    ]
   },
   {
    "slug": "chemical-cleaning",
+   "formerSlugs": [],
    "oldSlug": "services-chemical-cleaning-6787449",
    "name": "Chemical Cleaning",
    "images": [
@@ -794,19 +806,22 @@
    ],
    "blocks": [
     {
-     "type": "p",
+     "type": "h",
      "text": "What is Chemical Cleaning?"
     },
     {
      "type": "p",
-     "text": "Chemical Cleaning is a method to derive surfaces and walls of equipment, pipelines, vessels, kettles and heat exchangers of unwanted minats. Chemical cleaning also means the purification, conditioning, treatment or disinfection of water."
+     "text": "Chemical cleaning uses targeted chemical solutions: acids, alkalis, surfactants, or chelating agents to dissolve or dislodge scale, rust, grease, and fouling from industrial piping, heat exchangers, boilers, or membranes without damaging the underlying material."
     }
    ]
   },
   {
-   "slug": "rental-welding-chamber",
+   "slug": "pressurized-welding-chamber",
+   "formerSlugs": [
+    "rental-welding-chamber"
+   ],
    "oldSlug": "services-rental-welding-chamber-8799007",
-   "name": "Rental Welding Chamber",
+   "name": "Pressurized Welding Chamber",
    "images": [
     "/images/services/rental-welding-chamber-1.webp",
     "/images/services/rental-welding-chamber-2.webp",
@@ -815,12 +830,16 @@
    ],
    "blocks": [
     {
-     "type": "p",
-     "text": "What is Rental Welding Chamber?"
+     "type": "h",
+     "text": "What is a Pressurized Welding Chamber?"
     },
     {
      "type": "p",
-     "text": "Rental Welding Chamber or Welding Habitat is tents for project pipe welding facilities that are vulnerable to gases that can cause fires. By using a Welding Habitat or Chamber Welding, this possibility will be very small because this tent is equipped with a gas detector."
+     "text": "A pressurized welding chamber (also called a welding habitat or hot work enclosure) is a sealed, flame-resistant workspace that uses positive air pressure to let workers weld safely in hazardous areas with flammable gases or vapours. (The term can also refer to a high-pressure hyperbaric chamber used for underwater welding.)"
+    },
+    {
+     "type": "p",
+     "text": "We provide the unit complete with an automatic shutdown system for pressure, flammable & toxic gas, and the temperature inside the chamber."
     }
    ]
   }
@@ -848,13 +867,10 @@
       "Recognition of confined spaces",
       "Hazardous atmospheres and dangers associated with these areas",
       "Use of correct PPE in confined space",
-      "Risk Assessments and Working Permits",
       "Safe Systems of Work for entry into confined spaces",
       "Methods of communication",
       "Use of multi gas monitors",
       "Human respiratory system",
-      "Disease and personal hygiene associated with confined spaces",
-      "Using and testing of confined space equipment",
       "Emergency procedures"
      ]
     }
@@ -900,25 +916,18 @@
     },
     {
      "type": "p",
-     "text": "To attend this course, there are no prerequisites required. However, all 16 participants at the maximum per class are expected to be personnel that are, or could be, working in an environment that could become contaminated by H2S gas."
-    },
-    {
-     "type": "p",
      "text": "After training completion, participants are expected to fully capable in explain and demonstrating the following:"
     },
     {
      "type": "list",
      "items": [
-      "Hydrogen Sulphide roots",
-      "Other names, properties and characteristics for H2S",
-      "Measurement parameter and exposure limits to H2S",
-      "Types of detector equipment and respiratory equipment.",
-      "Pre-use checks of personal detection devices and EBA.",
-      "Operating personal H2S detection equipment.",
-      "Responding to an alarm.",
-      "Donning & operating an escape breathing apparatus (EBA) with a mask and a hood.",
-      "Connecting to a pressurised cascade breathing system with an activated EBA subject to correct donning.",
-      "Disconnecting from a pressurised cascade breathing system with an activated EBA subject to correct donning."
+      "Identify the physical and chemical properties of hydrogen sulphide (H2S)",
+      "Recognise sources of H2S exposure in different workplaces",
+      "Understanding the symptom of excess H2S gas in the human body",
+      "Select the right equipment for the detection and monitoring of H2S",
+      "Operating personal H2S detection equipment",
+      "Donning and operating the appropriate SCBA",
+      "Responding to a H2S alarm"
      ]
     }
    ]

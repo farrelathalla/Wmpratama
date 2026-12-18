@@ -4,10 +4,11 @@ import { firstParagraph, type NavLink, type Page } from "@/lib/content";
 import Blocks from "./Blocks";
 import ImageViewer from "./ImageViewer";
 import SubVisual from "./SubVisual";
+import TrainerNote, { type Note } from "./TrainerNote";
 
-type Props = { page: Page; section: string; sectionHref: string; badge: string; siblings: NavLink[]; related: (Page & { href: string })[] };
+type Props = { page: Page; section: string; sectionHref: string; badge: string; siblings: NavLink[]; related: (Page & { href: string })[]; note?: Note };
 
-export default function DetailPage({ page, section, sectionHref, badge, siblings, related }: Props) {
+export default function DetailPage({ page, section, sectionHref, badge, siblings, related, note }: Props) {
   return (
     <>
       <SubVisual section={section} sectionHref={sectionHref} current={page.name} siblings={siblings} />
@@ -18,6 +19,7 @@ export default function DetailPage({ page, section, sectionHref, badge, siblings
           <div className="thumb-info">
             <span className="badge">{badge}</span>
             <h1>{page.name}</h1>
+            {note && <TrainerNote note={note} compact />}
             <Blocks blocks={page.blocks} />
             <Link href="/contact" className="view-btn">Contact Us <ArrowRight /></Link>
           </div>

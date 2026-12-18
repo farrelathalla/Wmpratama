@@ -11,7 +11,7 @@ export default function AboutPage() {
   const areas = [
     { title: "Sales", text: `${products.length} gas detection products for industrial work.`, href: "/products", image: products[1].images[0] },
     { title: "Services", text: services.map((s) => s.name).join(", "), href: "/services", image: services[1].images[0] },
-    { title: "Training Facility", text: training.map((t) => t.name).join(", "), href: "/training", image: training[0].images[0] },
+    { title: "Safety Training", text: training.map((t) => t.name).join(", "), href: "/training", image: training[0].images[0] },
   ];
   return (
     <>

@@ -97,5 +97,11 @@ export const SEARCH_INDEX: SearchEntry[] = [
   ...posts.map((b) => ({ title: b.title, meta: "Blog", href: `/blog/${b.slug}` })),
 ];
 
+/** Shown prominently on the training pages: WMP trains in-house, at the client's site. */
+export const TRAINING_NOTE = {
+  label: "In-House Training",
+  text: "The training will be delivered by an expert trainer who was directly involved and performed the confined space job, gas testing, and H2S handling themselves.",
+};
+
 export const firstParagraph = (page: Page) =>
   page.blocks.find((b) => b.type === "p" && (b.text?.length ?? 0) > 60)?.text ?? "";

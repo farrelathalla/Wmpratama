@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import DetailPage from "@/components/sub/DetailPage";
-import { firstParagraph, training } from "@/lib/content";
+import { firstParagraph, TRAINING_NOTE, training } from "@/lib/content";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -24,6 +24,7 @@ export default async function TrainingDetailPage({ params }: Props) {
       section="Training"
       sectionHref="/training"
       badge="Training"
+      note={TRAINING_NOTE}
       siblings={training.map((t) => ({ label: t.name, href: `/training/${t.slug}` }))}
       related={training.filter((t) => t.slug !== slug).map((t) => ({ ...t, href: `/training/${t.slug}` }))}
     />

@@ -9,6 +9,7 @@ const legacy = [
   ["contact-wm-pratama", "/contact"],
   ...catalog.products.map((p) => [p.oldSlug, `/products/${p.slug}`]),
   ...catalog.services.map((s) => [s.oldSlug, `/services/${s.slug}`]),
+  ...catalog.services.flatMap((s) => (s.formerSlugs ?? []).map((f) => [`services/${f}`, `/services/${s.slug}`])),
   ...catalog.training.map((t) => [t.oldSlug, `/training/${t.slug}`]),
   ...catalog.blog.map((b) => [b.oldSlug, `/blog/${b.slug}`]),
 ];
