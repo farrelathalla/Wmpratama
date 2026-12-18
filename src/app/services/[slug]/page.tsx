@@ -24,6 +24,7 @@ export default async function ServicePage({ params }: Props) {
       section="Services"
       sectionHref="/services"
       badge="Service"
+      cmsKey={`services/${page.slug}`}
       siblings={services.map((s) => ({ label: s.name, href: `/services/${s.slug}` }))}
       related={services.filter((s) => s.slug !== slug).map((s) => ({ ...s, href: `/services/${s.slug}` }))}
     />

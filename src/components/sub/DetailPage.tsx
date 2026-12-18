@@ -6,16 +6,16 @@ import ImageViewer from "./ImageViewer";
 import SubVisual from "./SubVisual";
 import TrainerNote, { type Note } from "./TrainerNote";
 
-type Props = { page: Page; section: string; sectionHref: string; badge: string; siblings: NavLink[]; related: (Page & { href: string })[]; note?: Note };
+type Props = { page: Page; section: string; sectionHref: string; badge: string; siblings: NavLink[]; related: (Page & { href: string })[]; note?: Note; cmsKey?: string };
 
-export default function DetailPage({ page, section, sectionHref, badge, siblings, related, note }: Props) {
+export default function DetailPage({ page, section, sectionHref, badge, siblings, related, note, cmsKey }: Props) {
   return (
     <>
       <SubVisual section={section} sectionHref={sectionHref} current={page.name} siblings={siblings} />
       <div className="sub-wrap inner">
         <div className="sub-title"><p className="h" data-reveal>{section}</p></div>
         <article className="thumb-wrap" data-reveal>
-          <ImageViewer images={page.images} alt={page.name} />
+          <ImageViewer images={page.images} alt={page.name} cmsKey={cmsKey} />
           <div className="thumb-info">
             <span className="badge">{badge}</span>
             <h1>{page.name}</h1>

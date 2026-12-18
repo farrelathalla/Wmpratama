@@ -30,7 +30,7 @@ export default async function ProductPage({ params }: Props) {
       <div className="sub-wrap inner">
         <div className="sub-title"><p className="h" data-reveal>Product</p></div>
         <article className="thumb-wrap" data-reveal>
-          <ImageViewer images={p.images} alt={p.model} />
+          <ImageViewer images={p.images} alt={p.model} cmsKey={`products/${p.slug}`} />
           <div className="thumb-info">
             <span className="badge">{categoryLabel(p.category)}</span>
             <h1>{p.model}{p.modelNote ? ` (${p.modelNote})` : ""}</h1>

@@ -24,6 +24,7 @@ export default async function TrainingDetailPage({ params }: Props) {
       section="Training"
       sectionHref="/training"
       badge="Training"
+      cmsKey={`training/${page.slug}`}
       note={TRAINING_NOTE}
       siblings={training.map((t) => ({ label: t.name, href: `/training/${t.slug}` }))}
       related={training.filter((t) => t.slug !== slug).map((t) => ({ ...t, href: `/training/${t.slug}` }))}

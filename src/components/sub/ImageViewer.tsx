@@ -1,9 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight } from "@/components/Icons";
+import { useExtraPhotos } from "@/lib/cms";
 
-export default function ImageViewer({ images, alt, fit = "cover" }: { images: string[]; alt: string; fit?: "cover" | "contain" }) {
+type Props = { images: string[]; alt: string; fit?: "cover" | "contain"; cmsKey?: string };
+
+export default function ImageViewer({ images: built, alt, fit = "cover", cmsKey }: Props) {
+  const extra = useExtraPhotos(cmsKey);
+  const images = useMemo(() => [...built, ...extra.map((p) => p.src)], [built, extra]);
   const [index, setIndex] = useState(0);
   const [origin, setOrigin] = useState<string | null>(null);
   const go = (delta: number) => setIndex((i) => (i + delta + images.length) % images.length);

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Close, Play, Plus } from "@/components/Icons";
+import { useExtraPhotos } from "@/lib/cms";
 import type { GalleryItem } from "@/lib/content";
 
 const FILTERS = [
@@ -10,7 +11,12 @@ const FILTERS = [
   { id: "video", label: "Video" },
 ];
 
-export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
+export default function GalleryGrid({ items: built }: { items: GalleryItem[] }) {
+  const extra = useExtraPhotos("gallery");
+  const items = useMemo(
+    () => [...built, ...extra.map((p): GalleryItem => ({ title: p.title || "WMP Gallery", kind: "image", image: p.src }))],
+    [built, extra],
+  );
   const [filter, setFilter] = useState("all");
   const [open, setOpen] = useState<GalleryItem | null>(null);
   const list = useMemo(() => (filter === "all" ? items : items.filter((g) => g.kind === filter)), [filter, items]);
@@ -38,7 +44,7 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
       <p className="total-line">Total <b>{list.length}</b></p>
       <ul className="gallery-grid">
         {list.map((g) => (
-          <li key={g.title}>
+          <li key={g.image}>
             <button type="button" onClick={() => setOpen(g)} aria-label={`Open ${g.title}`}>
               <span className="img">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
