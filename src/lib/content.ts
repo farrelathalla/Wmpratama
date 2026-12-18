@@ -28,7 +28,7 @@ export const categoryLabel = (id: string) =>
 export const SITE = {
   name: "Winarto Mitra Pratama",
   short: "WMP",
-  url: "https://wmpratama.omnity.co.id",
+  url: "https://wmpratama.co.id",
   description:
     "Winarto Mitra Pratama (WMP) provides toxic and flammable gas safety training, gas detection equipment sales and services, and utility works.",
   address: "Jl. Cempaka Baru VII No.38 Jakarta 10640",

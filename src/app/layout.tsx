@@ -15,8 +15,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: `${SITE.name} | Gas Safety, Detection & Training`, template: `%s | ${SITE.name}` },
   description: SITE.description,
-  // Preview domain: the live company domain stays the indexed one until launch.
-  robots: { index: false, follow: false },
+  robots: { index: true, follow: true },
   openGraph: {
     type: "website",
     locale: "id_ID",

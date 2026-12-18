@@ -11,32 +11,40 @@ const legacy = [
   ...catalog.blog.map((b) => ({ source: `/${b.oldSlug}`, destination: `/blog/${b.slug}` })),
 ];
 
+// STATIC_EXPORT=1 builds plain HTML into out/ for the client's cPanel host (no Node there).
+// Redirects and headers then live in out/.htaccess, written by scripts/htaccess.mjs.
+const staticExport = process.env.STATIC_EXPORT === "1";
+
 const nextConfig: NextConfig = {
+  ...(staticExport ? { output: "export" as const } : {}),
   poweredByHeader: false,
   images: { unoptimized: true },
   experimental: {
     // Hostinger reports many cores but little memory, so prerender workers stay capped.
     cpus: Number(process.env.BUILD_CPUS) || 2,
   },
-  async redirects() {
-    return legacy.map((r) => ({ ...r, permanent: true }));
-  },
-  async headers() {
-    return [
-      {
-        source: "/:path*",
-        headers: [
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "X-Frame-Options", value: "SAMEORIGIN" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-        ],
-      },
-      {
-        source: "/images/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }],
-      },
-    ];
-  },
+  ...(staticExport ? {} : { redirects, headers }),
 };
+
+async function redirects() {
+  return legacy.map((r) => ({ ...r, permanent: true }));
+}
+
+async function headers() {
+  return [
+    {
+      source: "/:path*",
+      headers: [
+        { key: "X-Content-Type-Options", value: "nosniff" },
+        { key: "X-Frame-Options", value: "SAMEORIGIN" },
+        { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      ],
+    },
+    {
+      source: "/images/:path*",
+      headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }],
+    },
+  ];
+}
 
 export default nextConfig;
