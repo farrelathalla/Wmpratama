@@ -16,10 +16,8 @@ export const posts = catalog.blog;
 export const heroImages = catalog.hero;
 
 export const CATEGORIES = [
-  { id: "portable", label: "Portable Detector" },
-  { id: "fixed", label: "Fixed Detector" },
-  { id: "sampling", label: "Sampling Detector" },
-  { id: "health", label: "Breath Analyzer" },
+  { id: "portable", label: "Portable Gas Detector" },
+  { id: "fixed", label: "Fixed Gas Detector" },
 ] as const;
 
 export const categoryLabel = (id: string) =>

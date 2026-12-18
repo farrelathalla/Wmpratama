@@ -5,7 +5,7 @@ import { CATEGORIES, categoryLabel, products } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Products",
-  description: "Portable, fixed and sampling gas detectors available from Winarto Mitra Pratama.",
+  description: "Portable and fixed gas detectors from SENKO, available from Winarto Mitra Pratama.",
 };
 
 export default function ProductsPage() {

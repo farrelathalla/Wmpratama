@@ -1,73 +1,170 @@
 {
  "products": [
   {
-   "slug": "sp-mgt",
+   "slug": "sp-sgt-l",
    "category": "portable",
-   "oldSlug": "sales-portable-multi-gas-detector-sp-mgt-1165527",
-   "name": "Portable Multi Gas Detector SP-MGT",
-   "model": "SP-MGT",
-   "type": "Portable Multi Gas Detector",
+   "oldSlug": "",
+   "name": "Maintainable Single Gas Detector with Backlight SP-SGT-L",
+   "model": "SP-SGT-L",
+   "type": "Maintainable Single Gas Detector with Backlight",
    "description": [
-    "The SP-MGT is a portable multi-gas detector featuring diffusion type measurement, designed for industrial safety applications. It is capable of measuring O?, CO, H?S, and CH? concentrations. This device continuously monitors four critical gases and provides real-time alerts using LED indicators, sound, and vibration. The dual sensor for CO and H?S ensures highly accurate and reliable detection, even in high-risk environments."
+    "The SP-SGT-L is a maintainable portable single gas detector designed for continuous monitoring of oxygen deficiency and toxic gas hazards.",
+    "Its backlit LCD provides enhanced visibility in dark or confined spaces, while visual, 95 dB audible, and vibration alarms immediately alert users when gas concentrations exceed preset alarm thresholds.",
+    "With a replaceable sensor and battery for extended service life, the SP-SGT-L also supports configuration via SENKO IR Link and data logging for efficient detector management."
    ],
    "features": [
     {
-     "title": "Diffusion Type",
-     "text": "Utilizes diffusion-based gas detection for accurate and reliable monitoring."
+     "title": "Upgraded LCD Display with Backlight",
+     "text": "Integrated backlight improves readability in dark or confined spaces."
     },
     {
-     "title": "Compact & Lightweight",
-     "text": "Designed for ease of use and portability."
+     "title": "Enhanced Alarm System",
+     "text": "Provides visual, audible (95 dB), and vibration alarms for immediate hazard notification."
     },
     {
-     "title": "Rechargeable Battery",
-     "text": "Long-lasting rechargeable battery for continuous operation."
+     "title": "Replaceable Sensor and Battery",
+     "text": "Supports long service life through user-replaceable components."
     },
     {
-     "title": "Event Logging",
-     "text": "Stores up to 30 bump tests, events, and calibrations."
+     "title": "Optimized Runtime Performance",
+     "text": "Maintains efficient power performance even with backlight-enabled usage."
     },
     {
-     "title": "Simultaneous Gas Detection",
-     "text": "Detects up to 4 different gases at the same time."
+     "title": "Power On / Off Functionality",
+     "text": "Allows convenient device power control."
     },
     {
-     "title": "High-performance Alarms",
-     "text": "Features both audible and vibrating alarms to provide immediate alerts in case of hazardous conditions."
+     "title": "Configuration via SENKO IR Link",
+     "text": "Supports detector configuration using SENKO IR Link."
     },
     {
-     "title": "Extended Battery Life",
-     "text": ""
-    },
-    {
-     "title": "",
-     "text": "P-type: Up to 25 hours of continuous use on a single charge (for 4–6 hours of operation)."
-    },
-    {
-     "title": "",
-     "text": "N-type: Up to 60 days of continuous use on a single charge (for 4–6 hours of operation)."
-    },
-    {
-     "title": "Configuration via IR Link",
-     "text": "Simplified setup and data management through exclusive IR Link technology."
-    },
-    {
-     "title": "Easy Check & Calibration",
-     "text": "Quick and convenient checks and calibration using a docking station."
-    },
-    {
-     "title": "Multi-docking Station",
-     "text": "Allows for easy bump testing and calibration of multiple devices simultaneously, improving operational efficiency."
-    },
-    {
-     "title": "Explosion-proof Certification",
-     "text": "Meets global explosion-proof standards required in all countries, ensuring safe operation in hazardous environments."
+     "title": "Event / Data Logging Function",
+     "text": "Records operational data for convenient monitoring and management."
     }
    ],
    "images": [
-    "/images/products/sp-mgt-1.webp",
-    "/images/products/sp-mgt-2.webp",
-    "/images/products/sp-mgt-3.webp"
+    "/images/products/sp-sgt-l-1.webp",
+    "/images/products/sp-sgt-l-2.webp"
+   ]
+  },
+  {
+   "slug": "v-pro-benzene",
+   "category": "portable",
+   "oldSlug": "sales-portable-benzene-gas-detector-1460276",
+   "name": "Portable Benzene Gas Detector",
+   "model": "V-Pro Benzene",
+   "type": "Portable Benzene Gas Detector",
+   "description": [
+    "The V-Pro Benzene is a highly specialized, portable multi-gas detector designed to precisely measure Benzene concentrations in hazardous environments. Utilizing a gas tube specifically tailored for Benzene detection, this device offers reliable and accurate measurement, making it ideal for industries requiring strict monitoring of volatile organic compounds (VOCs), particularly Benzene. The V-Pro Benzene is equipped with an integrated pump for efficient gas sampling, especially in confined or hard-to-reach spaces. The device provides real-time data on the LCD screen and alerts users via audible alarms, LED indicators, and vibration when gas concentrations exceed preset safety thresholds. For enhanced functionality, the V-Pro offers wireless settings adjustments and data management via Senko IR-LINK or Short-range wireless communication, ensuring seamless operation and ease of use in various environments."
+   ],
+   "features": [
+    {
+     "title": "Real-time Benzene Detection",
+     "text": "Continuously monitors Benzene levels with immediate feedback on the LCD screen."
+    },
+    {
+     "title": "Gas Tube for Benzene Detection",
+     "text": "Designed for precise Benzene measurement using a dedicated gas tube."
+    },
+    {
+     "title": "Easy Benzene Tube Replacement",
+     "text": "Tool-free replacement for fast and simple maintenance."
+    },
+    {
+     "title": "Built-in Pump",
+     "text": "Ensures efficient sampling in confined or difficult-to-access environments."
+    },
+    {
+     "title": "Wireless and IR Connectivity",
+     "text": "Allows remote settings and data transfer via IR-LINK or wireless communication."
+    },
+    {
+     "title": "Durability",
+     "text": "IP67-rated for excellent dust and water resistance."
+    },
+    {
+     "title": "Extended Battery Life",
+     "text": "Up to 60 hours on a single charge."
+    },
+    {
+     "title": "High-Performance Alarms",
+     "text": "Alerts via LED, buzzer, and vibration for safety assurance."
+    },
+    {
+     "title": "Event Logging",
+     "text": "Stores up to 30 events including alarms and calibrations."
+    },
+    {
+     "title": "User-Friendly Interface",
+     "text": "Four-button layout for easy operation."
+    },
+    {
+     "title": "Explosion-proof Certification",
+     "text": "Safe for use in oil & gas, chemical, and mining environments."
+    }
+   ],
+   "images": [
+    "/images/products/v-pro-benzene-1.webp",
+    "/images/products/v-pro-benzene-2.webp",
+    "/images/products/v-pro-benzene-3.webp"
+   ]
+  },
+  {
+   "slug": "v-pro",
+   "category": "portable",
+   "oldSlug": "",
+   "name": "Portable VOCs Gas Detector V-PRO",
+   "model": "V-PRO",
+   "type": "Portable VOCs Gas Detector",
+   "description": [
+    "The V-PRO is a compact, portable multi-gas detector designed for hazardous environments with volatile organic compounds (VOCs) and other gases. Featuring an integrated pump, it efficiently samples gases in confined spaces and hard-to-reach areas. The device provides real-time VOC readings on its LCD screen and alerts users through audible alarms, LED indicators, and vibration when gas levels exceed safety limits. With wireless settings and data management via Senko IR-LINK or Short-range wireless communication, the V pro ensures ease of use and reliable performance."
+   ],
+   "features": [
+    {
+     "title": "Real-time VOC Detection",
+     "text": "Continuously monitors VOC levels and provides immediate visual feedback on the LCD screen, ensuring fast hazard response and quick action."
+    },
+    {
+     "title": "Built-in Pump",
+     "text": "Features an internal pump for efficient gas sampling, perfect for confined spaces and hard-to-reach areas."
+    },
+    {
+     "title": "PC-Based Configuration & Data Management (IR LINK)",
+     "text": "Device configuration and measured data download via IR LINK."
+    },
+    {
+     "title": "Wireless Mobile Configuration & Data Management (GTG Device Manager)",
+     "text": "Device configuration and data download via wireless communication using the SENKO GTG Device Manager mobile app."
+    },
+    {
+     "title": "Durability and Protection",
+     "text": "Built with an IP67-rated case, the V pro offers exceptional water and dust resistance, ensuring reliable performance in tough, industrial environments."
+    },
+    {
+     "title": "Extended Battery Life",
+     "text": "Provides up to 60 hours of continuous operation on a single charge, making it ideal for long shifts and remote, high-demand operations."
+    },
+    {
+     "title": "High-Performance Alarms",
+     "text": "Equipped with visible, audible, and vibrating alarms, ensuring immediate notifications of hazardous situations and enhancing worker safety."
+    },
+    {
+     "title": "Event Logging",
+     "text": "Automatically logs up to 30 alarm events, allowing for easy tracking and record-keeping for safety audits and operational transparency."
+    },
+    {
+     "title": "User-Friendly Interface",
+     "text": "Simple four-button operation allows for easy access to gas concentration data and settings, making it intuitive to use for both experienced and new users."
+    },
+    {
+     "title": "Explosion-proof Certification",
+     "text": "Explosion-proof certified, ensuring safe operation in hazardous environments where the risk of gas explosions exists. Ideal for oil & gas, chemical, and mining industries."
+    }
+   ],
+   "images": [
+    "/images/products/v-pro-1.webp",
+    "/images/products/v-pro-2.webp",
+    "/images/products/v-pro-3.webp"
    ]
   },
   {
@@ -138,122 +235,6 @@
    ]
   },
   {
-   "slug": "sp-sgt",
-   "category": "portable",
-   "oldSlug": "sales-portable-single-gas-detector-disposable-type-1779179",
-   "name": "Portable Single Gas Detector (Disposable Type)",
-   "model": "SP-SGT",
-   "type": "Portable Single Gas Detector (Disposable Type)",
-   "description": [
-    "The SP-SGT is a compact, disposable single gas detector designed for continuous operation over a two-year period. It offers reliable detection for oxygen (O?) or toxic gases without the need for sensor or battery replacement, providing seamless, long-term protection in hazardous environments."
-   ],
-   "features": [
-    {
-     "title": "Disposable Design",
-     "text": "No need for battery or sensor replacement during the 2-year lifespan."
-    },
-    {
-     "title": "Continuous Operation",
-     "text": "Designed to operate continuously for two years, providing reliable protection."
-    },
-    {
-     "title": "IP67 Rating",
-     "text": "Excellent water and dustproof performance, ensuring durability in harsh conditions."
-    },
-    {
-     "title": "Automatic Sensor Error Detection",
-     "text": "Automatically detects sensor errors to ensure reliable performance."
-    },
-    {
-     "title": "High-performance Alarms",
-     "text": "Features both audible and vibrating alarms to provide immediate alerts in case of hazardous conditions."
-    },
-    {
-     "title": "Event Logging",
-     "text": "Automatically logs up to 30 events for easy tracking and troubleshooting."
-    },
-    {
-     "title": "Easy Configuration and Data Management",
-     "text": "Configuration and data management are facilitated via the IR Link, making it simple to use and maintain."
-    },
-    {
-     "title": "Simple Calibration",
-     "text": "Calibration is made easy using the docking station, ensuring consistent accuracy."
-    },
-    {
-     "title": "Multi-docking Station",
-     "text": "Allows for easy bump testing and calibration of multiple devices simultaneously, improving operational efficiency."
-    },
-    {
-     "title": "Explosion-proof Certification",
-     "text": "Meets the global explosion-proof standards required in all countries, ensuring safe operation in hazardous environments."
-    }
-   ],
-   "images": [
-    "/images/products/sp-sgt-1.webp",
-    "/images/products/sp-sgt-2.webp",
-    "/images/products/sp-sgt-3.webp"
-   ]
-  },
-  {
-   "slug": "sgt-p",
-   "category": "portable",
-   "oldSlug": "sales-portable-single-gas-detector-maintainable-type-4790764",
-   "name": "Portable Single Gas Detector (Maintainable type)",
-   "model": "SGT-P",
-   "type": "Portable Single Gas Detector (Maintainable Type)",
-   "description": [
-    "The SGT-P is a portable single gas detector designed for long-term industrial use. Unlike the disposable SGT, the SGT-P offers the flexibility of replacing both the sensor and the battery. This feature makes it ideal for environments that require continuous monitoring over extended periods. It provides real-time gas level monitoring, alerting users through LED, sound, and vibration when concentrations exceed preset safety thresholds. The SGT-P supports a broader range of gas types, making it suitable for various industrial applications."
-   ],
-   "features": [
-    {
-     "title": "Replaceable Design",
-     "text": "Allows for sensor and battery replacement, enabling long-term use with ongoing maintenance."
-    },
-    {
-     "title": "Power On/Off Function",
-     "text": "Provides the option to turn the device on or off as needed, conserving battery life when not in use."
-    },
-    {
-     "title": "Superior Durability",
-     "text": "Excellent water and dustproof (IP67) structure ensures reliable performance even in harsh environmental conditions."
-    },
-    {
-     "title": "Automatic Sensor Trouble Detection",
-     "text": "Continuously checks the sensor for issues, providing alerts if trouble is detected to ensure consistent performance."
-    },
-    {
-     "title": "High-performance Alarms",
-     "text": "Equipped with both audible and vibrating alarms to immediately alert users in case of hazardous gas concentrations."
-    },
-    {
-     "title": "Event Logging",
-     "text": "Automatically logs up to 30 events, making it easy to track historical data and troubleshoot issues."
-    },
-    {
-     "title": "Easy Configuration and Data Management",
-     "text": "Data configuration and management are simplified through IR Link, providing a seamless user experience."
-    },
-    {
-     "title": "Simple Calibration",
-     "text": "Calibration is facilitated using a docking station, ensuring accuracy and ease of use."
-    },
-    {
-     "title": "Multi-docking Station",
-     "text": "Allows for easy bump testing and calibration of multiple devices simultaneously, improving operational efficiency and reducing downtime."
-    },
-    {
-     "title": "Explosion-proof Certification",
-     "text": "Meets global explosion-proof standards required in all countries, ensuring safe operation in hazardous environments."
-    }
-   ],
-   "images": [
-    "/images/products/sgt-p-1.webp",
-    "/images/products/sgt-p-2.webp",
-    "/images/products/sgt-p-3.webp"
-   ]
-  },
-  {
    "slug": "duo-tracer",
    "category": "portable",
    "oldSlug": "sales-portable-dual-gas-detector-1786299",
@@ -313,68 +294,6 @@
     "/images/products/duo-tracer-1.webp",
     "/images/products/duo-tracer-2.webp",
     "/images/products/duo-tracer-3.webp"
-   ]
-  },
-  {
-   "slug": "v-pro-benzene",
-   "category": "portable",
-   "oldSlug": "sales-portable-benzene-gas-detector-1460276",
-   "name": "Portable Benzene Gas Detector",
-   "model": "V-Pro Benzene",
-   "type": "Portable Benzene Gas Detector",
-   "description": [
-    "The V-Pro Benzene is a highly specialized, portable multi-gas detector designed to precisely measure Benzene concentrations in hazardous environments. Utilizing a gas tube specifically tailored for Benzene detection, this device offers reliable and accurate measurement, making it ideal for industries requiring strict monitoring of volatile organic compounds (VOCs), particularly Benzene. The V-Pro Benzene is equipped with an integrated pump for efficient gas sampling, especially in confined or hard-to-reach spaces. The device provides real-time data on the LCD screen and alerts users via audible alarms, LED indicators, and vibration when gas concentrations exceed preset safety thresholds. For enhanced functionality, the V-Pro offers wireless settings adjustments and data management via Senko IR-LINK or Short-range wireless communication, ensuring seamless operation and ease of use in various environments."
-   ],
-   "features": [
-    {
-     "title": "Real-time Benzene Detection",
-     "text": "Continuously monitors Benzene levels with immediate feedback on the LCD screen."
-    },
-    {
-     "title": "Gas Tube for Benzene Detection",
-     "text": "Designed for precise Benzene measurement using a dedicated gas tube."
-    },
-    {
-     "title": "Easy Benzene Tube Replacement",
-     "text": "Tool-free replacement for fast and simple maintenance."
-    },
-    {
-     "title": "Built-in Pump",
-     "text": "Ensures efficient sampling in confined or difficult-to-access environments."
-    },
-    {
-     "title": "Wireless and IR Connectivity",
-     "text": "Allows remote settings and data transfer via IR-LINK or wireless communication."
-    },
-    {
-     "title": "Durability",
-     "text": "IP67-rated for excellent dust and water resistance."
-    },
-    {
-     "title": "Extended Battery Life",
-     "text": "Up to 60 hours on a single charge."
-    },
-    {
-     "title": "High-Performance Alarms",
-     "text": "Alerts via LED, buzzer, and vibration for safety assurance."
-    },
-    {
-     "title": "Event Logging",
-     "text": "Stores up to 30 events including alarms and calibrations."
-    },
-    {
-     "title": "User-Friendly Interface",
-     "text": "Four-button layout for easy operation."
-    },
-    {
-     "title": "Explosion-proof Certification",
-     "text": "Safe for use in oil & gas, chemical, and mining environments."
-    }
-   ],
-   "images": [
-    "/images/products/v-pro-benzene-1.webp",
-    "/images/products/v-pro-benzene-2.webp",
-    "/images/products/v-pro-benzene-3.webp"
    ]
   },
   {
@@ -440,6 +359,242 @@
    ]
   },
   {
+   "slug": "sp-mgt",
+   "category": "portable",
+   "oldSlug": "sales-portable-multi-gas-detector-sp-mgt-1165527",
+   "name": "Portable Multi Gas Detector SP-MGT",
+   "model": "SP-MGT",
+   "type": "Portable Multi Gas Detector",
+   "description": [
+    "The SP-MGT is a portable multi-gas detector featuring diffusion type measurement, designed for industrial safety applications. It is capable of measuring O2, CO, H2S, and CH4 concentrations. This device continuously monitors four critical gases and provides real-time alerts using LED indicators, sound, and vibration. The dual sensor for CO and H2S ensures highly accurate and reliable detection, even in high-risk environments."
+   ],
+   "features": [
+    {
+     "title": "Diffusion Type",
+     "text": "Utilizes diffusion-based gas detection for accurate and reliable monitoring."
+    },
+    {
+     "title": "Compact & Lightweight",
+     "text": "Designed for ease of use and portability."
+    },
+    {
+     "title": "Rechargeable Battery",
+     "text": "Long-lasting rechargeable battery for continuous operation."
+    },
+    {
+     "title": "Event Logging",
+     "text": "Stores up to 30 bump tests, events, and calibrations."
+    },
+    {
+     "title": "Simultaneous Gas Detection",
+     "text": "Detects up to 4 different gases at the same time."
+    },
+    {
+     "title": "High-performance Alarms",
+     "text": "Features both audible and vibrating alarms to provide immediate alerts in case of hazardous conditions."
+    },
+    {
+     "title": "Extended Battery Life",
+     "text": ""
+    },
+    {
+     "title": "",
+     "text": "P-type: Up to 25 hours of continuous use on a single charge (for 4–6 hours of operation)."
+    },
+    {
+     "title": "",
+     "text": "N-type: Up to 60 days of continuous use on a single charge (for 4–6 hours of operation)."
+    },
+    {
+     "title": "Configuration via IR Link",
+     "text": "Simplified setup and data management through exclusive IR Link technology."
+    },
+    {
+     "title": "Easy Check & Calibration",
+     "text": "Quick and convenient checks and calibration using a docking station."
+    },
+    {
+     "title": "Multi-docking Station",
+     "text": "Allows for easy bump testing and calibration of multiple devices simultaneously, improving operational efficiency."
+    },
+    {
+     "title": "Explosion-proof Certification",
+     "text": "Meets global explosion-proof standards required in all countries, ensuring safe operation in hazardous environments."
+    }
+   ],
+   "images": [
+    "/images/products/sp-mgt-1.webp",
+    "/images/products/sp-mgt-2.webp",
+    "/images/products/sp-mgt-3.webp"
+   ]
+  },
+  {
+   "slug": "sgt-p",
+   "category": "portable",
+   "oldSlug": "sales-portable-single-gas-detector-maintainable-type-4790764",
+   "name": "Portable Single Gas Detector (Maintainable type)",
+   "model": "SGT-P",
+   "type": "Portable Single Gas Detector (Maintainable Type)",
+   "description": [
+    "The SGT-P is a portable single gas detector designed for long-term industrial use. Unlike the disposable SGT, the SGT-P offers the flexibility of replacing both the sensor and the battery. This feature makes it ideal for environments that require continuous monitoring over extended periods. It provides real-time gas level monitoring, alerting users through LED, sound, and vibration when concentrations exceed preset safety thresholds. The SGT-P supports a broader range of gas types, making it suitable for various industrial applications."
+   ],
+   "features": [
+    {
+     "title": "Replaceable Design",
+     "text": "Allows for sensor and battery replacement, enabling long-term use with ongoing maintenance."
+    },
+    {
+     "title": "Power On/Off Function",
+     "text": "Provides the option to turn the device on or off as needed, conserving battery life when not in use."
+    },
+    {
+     "title": "Superior Durability",
+     "text": "Excellent water and dustproof (IP67) structure ensures reliable performance even in harsh environmental conditions."
+    },
+    {
+     "title": "Automatic Sensor Trouble Detection",
+     "text": "Continuously checks the sensor for issues, providing alerts if trouble is detected to ensure consistent performance."
+    },
+    {
+     "title": "High-performance Alarms",
+     "text": "Equipped with both audible and vibrating alarms to immediately alert users in case of hazardous gas concentrations."
+    },
+    {
+     "title": "Event Logging",
+     "text": "Automatically logs up to 30 events, making it easy to track historical data and troubleshoot issues."
+    },
+    {
+     "title": "Easy Configuration and Data Management",
+     "text": "Data configuration and management are simplified through IR Link, providing a seamless user experience."
+    },
+    {
+     "title": "Simple Calibration",
+     "text": "Calibration is facilitated using a docking station, ensuring accuracy and ease of use."
+    },
+    {
+     "title": "Multi-docking Station",
+     "text": "Allows for easy bump testing and calibration of multiple devices simultaneously, improving operational efficiency and reducing downtime."
+    },
+    {
+     "title": "Explosion-proof Certification",
+     "text": "Meets global explosion-proof standards required in all countries, ensuring safe operation in hazardous environments."
+    }
+   ],
+   "images": [
+    "/images/products/sgt-p-1.webp",
+    "/images/products/sgt-p-2.webp",
+    "/images/products/sgt-p-3.webp"
+   ]
+  },
+  {
+   "slug": "sp-sgt",
+   "category": "portable",
+   "oldSlug": "sales-portable-single-gas-detector-disposable-type-1779179",
+   "name": "Portable Single Gas Detector (Disposable Type)",
+   "model": "SP-SGT",
+   "type": "Portable Single Gas Detector (Disposable Type)",
+   "description": [
+    "The SP-SGT is a compact, disposable single gas detector designed for continuous operation over a two-year period. It offers reliable detection for oxygen (O2) or toxic gases without the need for sensor or battery replacement, providing seamless, long-term protection in hazardous environments."
+   ],
+   "features": [
+    {
+     "title": "Disposable Design",
+     "text": "No need for battery or sensor replacement during the 2-year lifespan."
+    },
+    {
+     "title": "Continuous Operation",
+     "text": "Designed to operate continuously for two years, providing reliable protection."
+    },
+    {
+     "title": "IP67 Rating",
+     "text": "Excellent water and dustproof performance, ensuring durability in harsh conditions."
+    },
+    {
+     "title": "Automatic Sensor Error Detection",
+     "text": "Automatically detects sensor errors to ensure reliable performance."
+    },
+    {
+     "title": "High-performance Alarms",
+     "text": "Features both audible and vibrating alarms to provide immediate alerts in case of hazardous conditions."
+    },
+    {
+     "title": "Event Logging",
+     "text": "Automatically logs up to 30 events for easy tracking and troubleshooting."
+    },
+    {
+     "title": "Easy Configuration and Data Management",
+     "text": "Configuration and data management are facilitated via the IR Link, making it simple to use and maintain."
+    },
+    {
+     "title": "Simple Calibration",
+     "text": "Calibration is made easy using the docking station, ensuring consistent accuracy."
+    },
+    {
+     "title": "Multi-docking Station",
+     "text": "Allows for easy bump testing and calibration of multiple devices simultaneously, improving operational efficiency."
+    },
+    {
+     "title": "Explosion-proof Certification",
+     "text": "Meets the global explosion-proof standards required in all countries, ensuring safe operation in hazardous environments."
+    }
+   ],
+   "images": [
+    "/images/products/sp-sgt-1.webp",
+    "/images/products/sp-sgt-2.webp",
+    "/images/products/sp-sgt-3.webp"
+   ]
+  },
+  {
+   "slug": "bmc-2000",
+   "category": "portable",
+   "oldSlug": "sales-smoking-detector-1404065",
+   "name": "Smoking Detector",
+   "model": "BMC-2000",
+   "type": "Smoking Detector",
+   "description": [
+    "The BMC-2000 can be used by healthcare professionals in smoking cessation programs. It also serves as a non-invasive tool to assess %COHb levels in a patient’s blood and screen for carbon monoxide poisoning. Its compact and lightweight design makes it ideal for handheld use. Commonly used in smoking cessation clinics, it helps track client progress and compliance."
+   ],
+   "features": [
+    {
+     "title": "Non-invasive method to assess carbon monoxide (CO) poisoning",
+     "text": ""
+    },
+    {
+     "title": "Simple, indirect device for measuring carboxyhemoglobin (COHb) levels in blood",
+     "text": ""
+    },
+    {
+     "title": "Effective tool for distinguishing smokers",
+     "text": ""
+    },
+    {
+     "title": "Helps identify the degree of CO exposure, including smoking habits",
+     "text": ""
+    },
+    {
+     "title": "Supports two languages",
+     "text": "English and Korean"
+    },
+    {
+     "title": "Simultaneous display of breath CO concentration and COHb percentage",
+     "text": ""
+    },
+    {
+     "title": "Multiple user modes",
+     "text": "Adult / Pregnant / Young"
+    },
+    {
+     "title": "Data management and analysis via software",
+     "text": ""
+    }
+   ],
+   "images": [
+    "/images/products/bmc-2000-1.webp",
+    "/images/products/bmc-2000-2.webp",
+    "/images/products/bmc-2000-3.webp"
+   ]
+  },
+  {
    "slug": "sp-secure",
    "category": "portable",
    "oldSlug": "sales-sp-secure-1370406",
@@ -460,52 +615,69 @@
    ]
   },
   {
-   "slug": "si-100",
+   "slug": "si-h100",
    "category": "fixed",
-   "oldSlug": "sales-fixed-gas-detector-si-100-1574769",
-   "name": "Fixed Gas Detector SI-100",
-   "model": "SI-100",
-   "type": "Fixed Gas Detector",
+   "oldSlug": "sales-sampling-type-fixed-gas-detector-si-h100-1448118",
+   "name": "Sampling Type Fixed Gas Detector SI-H100",
+   "model": "SI-H100",
+   "type": "Sampling Type Fixed Gas Detector",
    "description": [
-    "The SI-100 is a fixed gas detector designed to continuously monitor the presence of toxic gases, combustible gases, and oxygen in industrial environments. With an explosion-proof structure and a wide range of sensor options, the SI-100 provides stable and reliable gas detection in hazardous areas. It features a large LCD display with white backlight for clear visibility and supports easy operation and calibration using a magnetic bar. The SI-100 provides output via 4-20mA signals and RS-485 communication, ensuring easy integration with control systems."
+    "SI-H100 measures sample gas by a sensor cartridge inside the device through remote suction in real-time continuously. It can monitor up to 100 feet (30 meters) away and triggers alarms for dangerous concentration or faults. It is designed to prevent and control a variety of gas-related accidents including toxic and flammable gases in industrial environments through reliable sensor technology. For substances such as NF3 that cannot be measured with conventional sensors, an optional pyrolyzer module is available to detect gases through thermal decomposition."
    ],
    "features": [
     {
-     "title": "Supports various sensor types",
+     "title": "Simple installation and easy-to-use design",
      "text": ""
     },
     {
-     "title": "Easy operation using a magnetic bar",
+     "title": "Extractive pump system",
+     "text": "Sampling up to 30M, 2 years lifetime"
+    },
+    {
+     "title": "Smart sensor cartridge onboard",
      "text": ""
     },
     {
-     "title": "Large digital LCD display with blue backlight",
+     "title": "Large bright graphic LCD",
+     "text": "Intuitive icon-based interface"
+    },
+    {
+     "title": "3 Built-in relays",
+     "text": "Alarm 1st, 2nd, and fault"
+    },
+    {
+     "title": "Ethernet (PoE) communication",
      "text": ""
     },
     {
-     "title": "Explosion-proof structure",
+     "title": "Optional",
+     "text": "Pyrolyzer module"
+    },
+    {
+     "title": "4-20mA analog output / Event and fault reporting",
      "text": ""
     },
     {
-     "title": "Water and dust proof design",
+     "title": "Modbus/TCP Ethernet",
+     "text": "Compatible with all control and alarm systems"
+    },
+    {
+     "title": "Firmware update available via web",
      "text": ""
     },
     {
-     "title": "Automatic calibration by simply applying gas",
+     "title": "RS-485, TCP Ethernet communication",
      "text": ""
     },
     {
-     "title": "Long-distance signal transmission via 4–20mA output",
-     "text": ""
-    },
-    {
-     "title": "Relay contact output signal",
+     "title": "Detects gases at ppb (parts-per-billion) levels",
      "text": ""
     }
    ],
    "images": [
-    "/images/products/si-100-1.webp",
-    "/images/products/si-100-2.webp"
+    "/images/products/si-h100-1.webp",
+    "/images/products/si-h100-2.webp",
+    "/images/products/si-h100-3.webp"
    ]
   },
   {
@@ -516,7 +688,7 @@
    "model": "SI-200A",
    "type": "Ex ia Fixed Gas Detector",
    "description": [
-    "SI-200A is an intrinsically safe (Ex ia) fixed gas detector designed for fast and accurate detection of toxic gases such as HCl, NH?, and Cl?—gases that often suffer from delayed response due to adsorption in conventional flameproof (Ex d) detectors. With its optimized sensor housing and internal structure, the SI-200A minimizes adsorption effects, ensuring faster response time and higher measurement accuracy.",
+    "SI-200A is an intrinsically safe (Ex ia) fixed gas detector designed for fast and accurate detection of toxic gases such as HCl, NH3, and Cl2—gases that often suffer from delayed response due to adsorption in conventional flameproof (Ex d) detectors. With its optimized sensor housing and internal structure, the SI-200A minimizes adsorption effects, ensuring faster response time and higher measurement accuracy.",
     "This diffusion-type explosion-proof detector is suitable for hazardous areas where toxic, oxygen, or combustible gases may be present. It features a large LCD for real-time gas concentration display and self-diagnostics. The device supports 4–20mA analog output (HART optional), RS-485 digital communication, and enables convenient configuration and calibration via wireless connection."
    ],
    "features": [
@@ -530,7 +702,7 @@
     },
     {
      "title": "Optimized for Adsorptive Toxic Gases",
-     "text": "Fast and accurate detection of HCl, NH?, Cl?, and similar gases."
+     "text": "Fast and accurate detection of HCl, NH3, Cl2, and similar gases."
     },
     {
      "title": "4-digit Gas Concentration Display",
@@ -602,8 +774,359 @@
    ]
   },
   {
+   "slug": "si-100i-s",
+   "category": "fixed",
+   "oldSlug": "",
+   "name": "Receiver For Fixed Gas Detector (Bar-Graph Type) SI-100I-S",
+   "model": "SI-100I-S",
+   "type": "Receiver For Fixed Gas Detector (Bar-Graph Type)",
+   "description": [
+    "SI-100I-S is a wall-mounted receiver and control panel for fixed gas detection systems. It features a 30-bar graph and 4-digit FND display for intuitive real-time monitoring, along with multi-stage alarm indicators and buzzer alerts. Supporting 4–20 mA input and relay outputs, it enables reliable integration with industrial control systems."
+   ],
+   "features": [
+    {
+     "title": "30-Bar Graph Display",
+     "text": "Intuitive visual indication of gas levels corresponding to 1st, 2nd, and 3rd alarm stages."
+    },
+    {
+     "title": "4-Digit FND Concentration Display",
+     "text": "Clearly displays real-time gas concentration values."
+    },
+    {
+     "title": "Three-Color LED Indicators",
+     "text": "Distinct LED signals for alarm stages and system status monitoring."
+    },
+    {
+     "title": "Built-in Calibration Mode",
+     "text": "Enables easy zero and 4–20 mA calibration directly from the panel."
+    },
+    {
+     "title": "Self-Test Function",
+     "text": "Automatically checks system status to enhance operational reliability."
+    },
+    {
+     "title": "Calibration Counter Display",
+     "text": "Displays the number of calibrations performed for maintenance tracking."
+    },
+    {
+     "title": "Programmable Multi-Stage Alarms",
+     "text": "Alarm levels 1, 2, and 3 configurable within the detection range."
+    },
+    {
+     "title": "Wall-Mounted DIN Design",
+     "text": "Compact DIN-type structure suitable for convenient wall installation."
+    },
+    {
+     "title": "Built-in Light Bar (Optional)",
+     "text": "Optional light bar enhances visibility during alarm situations.ㄱ"
+    }
+   ],
+   "images": [
+    "/images/products/si-100i-s-1.webp"
+   ]
+  },
+  {
+   "slug": "si-200i",
+   "category": "fixed",
+   "oldSlug": "",
+   "name": "Single Receiver with Built-in Battery SI-200I",
+   "model": "SI-200I",
+   "type": "Single Receiver with Built-in Battery",
+   "description": [
+    "SI-200I is a wall-mounted receiver and monitoring panel designed to display real-time gas concentration data from compatible detection units. Equipped with a large 4-digit FND display, multi-stage alarm functions, and a built-in Li-ion backup battery, it ensures reliable system monitoring and uninterrupted operation even during power interruptions. With 4–20 mA and RS-485 outputs, the SI-200I enables seamless integration with industrial gas detection systems."
+   ],
+   "features": [
+    {
+     "title": "Large 4-Digit FND Display",
+     "text": "Clear and easy-to-read display for real-time gas concentration monitoring."
+    },
+    {
+     "title": "Multi-Stage Alarm System",
+     "text": "Configurable 1st, 2nd, and 3rd alarm levels with visual (LED, warning light) and audible (85 dB buzzer) alerts."
+    },
+    {
+     "title": "4–20 mA & RS-485 Modbus Output",
+     "text": "Supports both analog and digital communication for seamless system integration."
+    },
+    {
+     "title": "Built-in Li-ion Backup Battery",
+     "text": "Ensures continuous operation during power interruptions."
+    },
+    {
+     "title": "Self-Diagnostic Function",
+     "text": "Continuously monitors system status and provides fault indication for enhanced reliability."
+    },
+    {
+     "title": "Peak Hold Function",
+     "text": "Stores peak concentration values for effective monitoring and analysis."
+    },
+    {
+     "title": "Wall-Mounted Industrial Design (IP65)",
+     "text": "Durable enclosure suitable for harsh industrial environments."
+    }
+   ],
+   "images": [
+    "/images/products/si-200i-1.webp",
+    "/images/products/si-200i-2.webp"
+   ]
+  },
+  {
+   "slug": "si-100c",
+   "category": "fixed",
+   "oldSlug": "",
+   "name": "Explosion-proof Fixed Gas Detector SI-100C",
+   "model": "SI-100C",
+   "type": "Explosion-proof Fixed Gas Detector",
+   "description": [
+    "SI-100C is a fixed gas detector designed for continuous monitoring of oxygen (O2), toxic, and combustible gases in hazardous industrial environments. Featuring a compact, LCD-less design with standard 4–20 mA analog output, it ensures stable signal transmission and seamless integration with centralized control systems. Its explosion-proof structure and diffusion-type sensing technology deliver reliable and durable performance across a wide range of industrial applications."
+   ],
+   "features": [
+    {
+     "title": "Explosion-proof Design",
+     "text": "Certified explosion-proof structure suitable for hazardous industrial environments."
+    },
+    {
+     "title": "Robust IP Protection",
+     "text": "Water- and dust-resistant housing ensures stable operation in harsh conditions."
+    },
+    {
+     "title": "4–20 mA Analog Output",
+     "text": "Standard analog output enables seamless integration with controllers and monitoring systems."
+    },
+    {
+     "title": "Flexible Sensor Technologies",
+     "text": "Supports Catalytic, Infrared (IR), Electrochemical, and Galvanic sensors for combustible, toxic, and oxygen gases."
+    },
+    {
+     "title": "Diffusion-Type Detection",
+     "text": "Provides stable and reliable gas monitoring without the need for an internal pump."
+    },
+    {
+     "title": "Built-in Calibration Mode",
+     "text": "Allows easy zero and span calibration via control switch for simplified maintenance."
+    },
+    {
+     "title": "Two-Wire / Three-Wire Configuration",
+     "text": "3-wire connection for combustible gases and 2-wire configuration for toxic and oxygen gases."
+    },
+    {
+     "title": "Wide Operating Range",
+     "text": "Operates reliably from -20°C to +55°C in demanding industrial environments."
+    }
+   ],
+   "images": [
+    "/images/products/si-100c-1.webp"
+   ]
+  },
+  {
+   "slug": "si-100-o2-lf",
+   "category": "fixed",
+   "oldSlug": "",
+   "name": "Long Life Oxygen Detector SI-100 O2 LF",
+   "model": "SI-100 O2 LF",
+   "type": "Long Life Oxygen Detector",
+   "description": [
+    "SI-100 O2 LF (Long Life) is an explosion-proof diffusion-type oxygen gas detector equipped with an eco-friendly lead-free O2 sensor.",
+    "It overcomes the short lifespan issues of conventional sensors by incorporating a long-life sensor, providing reliable and stable oxygen monitoring in various industrial environments."
+   ],
+   "features": [
+    {
+     "title": "Local Display Type",
+     "text": "Real-time gas concentration monitoring"
+    },
+    {
+     "title": "Non-contact Operation",
+     "text": "Easy control with magnetic bar"
+    },
+    {
+     "title": "Explosion-proof & IP65 Protection",
+     "text": "Durable in hazardous and wet environments"
+    },
+    {
+     "title": "Large LCD Display",
+     "text": "Built-in blue backlight for readability"
+    },
+    {
+     "title": "Auto Calibration Function",
+     "text": ""
+    },
+    {
+     "title": "HART Communication",
+     "text": "Optional feature"
+    },
+    {
+     "title": "Lead-free Sensor",
+     "text": "Eco-friendly design for enhanced safety"
+    },
+    {
+     "title": "Sensor Life",
+     "text": "Over 60 months, reducing maintenance cost"
+    },
+    {
+     "title": "Sensor Warranty",
+     "text": "3 years – industry-leading"
+    },
+    {
+     "title": "Leak-free Design",
+     "text": "Prevents electrolyte leakage"
+    }
+   ],
+   "images": [
+    "/images/products/si-100-o2-lf-1.webp",
+    "/images/products/si-100-o2-lf-2.webp"
+   ]
+  },
+  {
+   "slug": "si-100i-m",
+   "category": "fixed",
+   "oldSlug": "",
+   "name": "Multi Gas Monitor SI-100I-M",
+   "model": "SI-100I-M",
+   "type": "Multi Gas Monitor",
+   "description": [
+    "The SI-100I-M is a multi-channel system consisting of a Main Alarm Unit and Alarm Display Units. A single Main Unit can support from 1 to 10 Alarm Display channels, offering flexible configuration options. Designed in a DIN type format, the SI-100IM can be installed in various panel types, including wall-mounted panel types, free-standing types, and 19-inch rack types."
+   ],
+   "features": [
+    {
+     "title": "Modern design with simple structure",
+     "text": ""
+    },
+    {
+     "title": "4-digit F.N.D digital display",
+     "text": "Real-time gas concentration readout"
+    },
+    {
+     "title": "40-step LED bar graph",
+     "text": "Displays values in %, PPM, and LEL units"
+    },
+    {
+     "title": "Status icons",
+     "text": "Indicators for Power, Fault, 1st to 3rd Alarm levels"
+    },
+    {
+     "title": "40 red arrow LEDs (◁)",
+     "text": "Visual display of concentration trends"
+    },
+    {
+     "title": "Built-in zero and span calibration",
+     "text": "Simple calibration ensures accuracy"
+    },
+    {
+     "title": "Self-diagnostic test function",
+     "text": "Automatically checks device status"
+    },
+    {
+     "title": "Calibration count display",
+     "text": "Monitors sensor efficiency over time"
+    },
+    {
+     "title": "Built-in backup battery",
+     "text": "Operates during power outages"
+    },
+    {
+     "title": "Configuration memory and recall",
+     "text": "Restores settings in case of misoperation"
+    }
+   ],
+   "images": [
+    "/images/products/si-100i-m-1.webp",
+    "/images/products/si-100i-m-2.webp",
+    "/images/products/si-100i-m-3.webp"
+   ]
+  },
+  {
+   "slug": "si-200is",
+   "category": "fixed",
+   "oldSlug": "",
+   "name": "Built-in Sensor Monitoring Panel SI-200IS",
+   "model": "SI-200IS",
+   "type": "Built-in Sensor Monitoring Panel",
+   "description": [
+    "The SI-200IS is an integrated model that combines a gas sensor with a receiver unit, featuring a large F.N.D (Fluorescent Numeric Display) for displaying gas concentration levels."
+   ],
+   "features": [
+    {
+     "title": "Integrated Sensor Type",
+     "text": "Supports O2, toxic, or combustible gases (%LEL)"
+    },
+    {
+     "title": "Self-diagnostic Test Function",
+     "text": "Automatically checks device status"
+    },
+    {
+     "title": "4-digit BIG F.N.D Display",
+     "text": "Large numerical display for better visibility"
+    },
+    {
+     "title": "4-20mA / RS-485 Signal Output",
+     "text": "Compatible with various monitoring systems"
+    },
+    {
+     "title": "3-step Alarm LED & Relay Output",
+     "text": "Visual alarms and relay contacts by level"
+    },
+    {
+     "title": "Configurable Alarm Setpoints and Delay Time",
+     "text": "User-customizable settings"
+    },
+    {
+     "title": "Built-in Li-ion Battery",
+     "text": "Displays available usage time in minutes"
+    },
+    {
+     "title": "Wall Mount Type",
+     "text": "Easy and secure installation"
+    },
+    {
+     "title": "Peak Hold",
+     "text": "Displays the highest detected value"
+    }
+   ],
+   "images": [
+    "/images/products/si-200is-1.webp"
+   ]
+  },
+  {
+   "slug": "si-310",
+   "category": "fixed",
+   "oldSlug": "",
+   "name": "Sampling Type Fixed Gas Detector SI-310",
+   "model": "SI-310",
+   "type": "Sampling Type Fixed Gas Detector",
+   "description": [
+    "SI-310 is an explosion-proof sampling type gas detector with built-in pyrolyzer, designed to remotely draw and measure sample gas in real time through sensor cartridge inside the device. Used in hazardous areas of various industrial sites, it helps prevent or manage gas-related incidents such as asphyxiation, poisoning, fire and explosion, or corrosion."
+   ],
+   "features": [
+    {
+     "title": "Explosion-Proof structure",
+     "text": ""
+    },
+    {
+     "title": "Cartridge type sensor",
+     "text": "Easy maintenance"
+    },
+    {
+     "title": "Built-in flow control function",
+     "text": ""
+    },
+    {
+     "title": "Large LCD",
+     "text": "Digital concentration and flow indication"
+    },
+    {
+     "title": "Multiple Control Options",
+     "text": "4 Buttons / RS485 / TCP Ethernet / Wireless"
+    }
+   ],
+   "images": [
+    "/images/products/si-310-1.webp",
+    "/images/products/si-310-2.webp",
+    "/images/products/si-310-3.webp"
+   ]
+  },
+  {
    "slug": "si-301",
-   "category": "sampling",
+   "category": "fixed",
    "oldSlug": "sales-sampling-type-fixed-gas-detector-si-301-1468429",
    "name": "Sampling Type Fixed Gas Detector SI-301",
    "model": "SI-301",
@@ -640,119 +1163,52 @@
    ]
   },
   {
-   "slug": "si-h100",
-   "category": "sampling",
-   "oldSlug": "sales-sampling-type-fixed-gas-detector-si-h100-1448118",
-   "name": "Sampling Type Fixed Gas Detector SI-H100",
-   "model": "SI-H100",
-   "type": "Sampling Type Fixed Gas Detector",
+   "slug": "si-100",
+   "category": "fixed",
+   "oldSlug": "sales-fixed-gas-detector-si-100-1574769",
+   "name": "Fixed Gas Detector SI-100",
+   "model": "SI-100",
+   "type": "Fixed Gas Detector",
    "description": [
-    "SI-H100 measures sample gas by a sensor cartridge inside the device through remote suction in real-time continuously. It can monitor up to 100 feet (30 meters) away and triggers alarms for dangerous concentration or faults. It is designed to prevent and control a variety of gas-related accidents including toxic and flammable gases in industrial environments through reliable sensor technology. For substances such as NF3 that cannot be measured with conventional sensors, an optional pyrolyzer module is available to detect gases through thermal decomposition."
+    "The SI-100 is a fixed gas detector designed to continuously monitor the presence of toxic gases, combustible gases, and oxygen in industrial environments. With an explosion-proof structure and a wide range of sensor options, the SI-100 provides stable and reliable gas detection in hazardous areas. It features a large LCD display with white backlight for clear visibility and supports easy operation and calibration using a magnetic bar. The SI-100 provides output via 4-20mA signals and RS-485 communication, ensuring easy integration with control systems."
    ],
    "features": [
     {
-     "title": "Simple installation and easy-to-use design",
+     "title": "Supports various sensor types",
      "text": ""
     },
     {
-     "title": "Extractive pump system",
-     "text": "Sampling up to 30M, 2 years lifetime"
-    },
-    {
-     "title": "Smart sensor cartridge onboard",
+     "title": "Easy operation using a magnetic bar",
      "text": ""
     },
     {
-     "title": "Large bright graphic LCD",
-     "text": "Intuitive icon-based interface"
-    },
-    {
-     "title": "3 Built-in relays",
-     "text": "Alarm 1st, 2nd, and fault"
-    },
-    {
-     "title": "Ethernet (PoE) communication",
+     "title": "Large digital LCD display with blue backlight",
      "text": ""
     },
     {
-     "title": "Optional",
-     "text": "Pyrolyzer module"
-    },
-    {
-     "title": "4-20mA analog output / Event and fault reporting",
+     "title": "Explosion-proof structure",
      "text": ""
     },
     {
-     "title": "Modbus/TCP Ethernet",
-     "text": "Compatible with all control and alarm systems"
-    },
-    {
-     "title": "Firmware update available via web",
+     "title": "Water and dust proof design",
      "text": ""
     },
     {
-     "title": "RS-485, TCP Ethernet communication",
+     "title": "Automatic calibration by simply applying gas",
      "text": ""
     },
     {
-     "title": "Detects gases at ppb (parts-per-billion) levels",
+     "title": "Long-distance signal transmission via 4–20mA output",
+     "text": ""
+    },
+    {
+     "title": "Relay contact output signal",
      "text": ""
     }
    ],
    "images": [
-    "/images/products/si-h100-1.webp",
-    "/images/products/si-h100-2.webp",
-    "/images/products/si-h100-3.webp"
-   ]
-  },
-  {
-   "slug": "bmc-2000",
-   "category": "health",
-   "oldSlug": "sales-smoking-detector-1404065",
-   "name": "Smoking Detector",
-   "model": "BMC-2000",
-   "type": "Smoking Detector",
-   "description": [
-    "The BMC-2000 can be used by healthcare professionals in smoking cessation programs. It also serves as a non-invasive tool to assess %COHb levels in a patient’s blood and screen for carbon monoxide poisoning. Its compact and lightweight design makes it ideal for handheld use. Commonly used in smoking cessation clinics, it helps track client progress and compliance."
-   ],
-   "features": [
-    {
-     "title": "Non-invasive method to assess carbon monoxide (CO) poisoning",
-     "text": ""
-    },
-    {
-     "title": "Simple, indirect device for measuring carboxyhemoglobin (COHb) levels in blood",
-     "text": ""
-    },
-    {
-     "title": "Effective tool for distinguishing smokers",
-     "text": ""
-    },
-    {
-     "title": "Helps identify the degree of CO exposure, including smoking habits",
-     "text": ""
-    },
-    {
-     "title": "Supports two languages: English and Korean",
-     "text": ""
-    },
-    {
-     "title": "Simultaneous display of breath CO concentration and COHb percentage",
-     "text": ""
-    },
-    {
-     "title": "Multiple user modes: Adult / Pregnant / Young",
-     "text": ""
-    },
-    {
-     "title": "Data management and analysis via software",
-     "text": ""
-    }
-   ],
-   "images": [
-    "/images/products/bmc-2000-1.webp",
-    "/images/products/bmc-2000-2.webp",
-    "/images/products/bmc-2000-3.webp"
+    "/images/products/si-100-1.webp",
+    "/images/products/si-100-2.webp"
    ]
   }
  ],

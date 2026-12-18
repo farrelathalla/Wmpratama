@@ -42,7 +42,7 @@ export default async function ProductPage({ params }: Props) {
                   <h2>KEY FEATURES</h2>
                   <ul>
                     {p.features.map((f) => (
-                      <li key={f.title + f.text}>{f.title && <b>{f.title}: </b>}{f.text}</li>
+                      <li key={f.title + f.text}>{f.title && <b>{f.title}{f.text ? ": " : ""}</b>}{f.text}</li>
                     ))}
                   </ul>
                 </>

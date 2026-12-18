@@ -5,7 +5,7 @@ const legacy = [
   { source: "/home", destination: "/" },
   { source: "/company", destination: "/products" },
   { source: "/contact-wm-pratama", destination: "/contact" },
-  ...catalog.products.map((p) => ({ source: `/${p.oldSlug}`, destination: `/products/${p.slug}` })),
+  ...catalog.products.filter((p) => p.oldSlug).map((p) => ({ source: `/${p.oldSlug}`, destination: `/products/${p.slug}` })),
   ...catalog.services.map((s) => ({ source: `/${s.oldSlug}`, destination: `/services/${s.slug}` })),
   ...catalog.services.flatMap((s) => (s.formerSlugs ?? []).map((f) => ({ source: `/services/${f}`, destination: `/services/${s.slug}` }))),
   ...catalog.training.map((t) => ({ source: `/${t.oldSlug}`, destination: `/training/${t.slug}` })),
