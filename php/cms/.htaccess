@@ -1,0 +1,17 @@
+# The CMS code, manifest and helpers are not for the web. Only serve.php is reachable
+# (the root .htaccess sends page requests to it).
+Options -Indexes
+<IfModule mod_authz_core.c>
+  Require all denied
+  <Files "serve.php">
+    Require all granted
+  </Files>
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+  <Files "serve.php">
+    Order deny,allow
+    Allow from all
+  </Files>
+</IfModule>

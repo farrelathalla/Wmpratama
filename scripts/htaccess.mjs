@@ -1,5 +1,7 @@
 // Writes out/.htaccess for the static export (STATIC_EXPORT=1) on Apache/cPanel:
 // clean URLs (/about -> about.html), legacy 301s from the old PHP site, headers, 404 page.
+// Pages (.html) and their RSC payloads (.txt) are served through cms/serve.php, which applies
+// the edits made in the admin panel (/admin); see php/cms/engine.php.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 
 const catalog = JSON.parse(readFileSync(new URL("../src/data/catalog.json", import.meta.url), "utf8"));
@@ -36,15 +38,23 @@ const lines = [
   "RewriteRule ^media\\.php$ /? [R=301,L]",
   ...legacy.map(([from, to]) => `RewriteRule ^${esc(from)}/?$ ${to} [R=301,L]`),
   "",
+  "# Admin panel",
+  "RewriteRule ^admin$ /admin/ [R=301,L]",
+  "",
   "# Trailing slash -> no slash",
   "RewriteCond %{REQUEST_FILENAME} !-d [OR]",
   "RewriteCond %{DOCUMENT_ROOT}/$1.html -f",
   "RewriteRule ^(.+)/$ /$1 [R=301,L]",
   "",
-  "# Clean URLs: /about -> about.html",
+  "# Pages and payloads go through the CMS layer, which applies the admin's edits",
+  "RewriteRule ^$ cms/serve.php [L]",
+  "RewriteCond %{REQUEST_URI} !^/(admin|cms|uploads|_next|images|fonts)/",
+  "RewriteRule \\.(html|txt)$ cms/serve.php [L]",
+  "",
+  "# Clean URLs: /about -> about.html (through the CMS layer)",
   "RewriteCond %{REQUEST_FILENAME} !-f",
   "RewriteCond %{DOCUMENT_ROOT}/$1.html -f",
-  "RewriteRule ^(.+)$ $1.html [L]",
+  "RewriteRule ^(.+)$ cms/serve.php [L]",
   "",
   "<IfModule mod_headers.c>",
   '  Header always set X-Content-Type-Options "nosniff"',
@@ -57,9 +67,9 @@ const lines = [
   "",
   "<IfModule mod_expires.c>",
   "  ExpiresActive On",
-  '  ExpiresByType image/webp "access plus 30 days"',
-  '  ExpiresByType image/jpeg "access plus 30 days"',
-  '  ExpiresByType image/png "access plus 30 days"',
+  '  ExpiresByType image/webp "access plus 7 days"',
+  '  ExpiresByType image/jpeg "access plus 7 days"',
+  '  ExpiresByType image/png "access plus 7 days"',
   '  ExpiresByType font/woff2 "access plus 1 year"',
   '  ExpiresByType text/css "access plus 1 year"',
   '  ExpiresByType application/javascript "access plus 1 year"',
