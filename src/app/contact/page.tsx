@@ -11,7 +11,7 @@ export default function ContactPage() {
     { icon: <Pin />, label: "Lokasi Kantor", value: SITE.address },
     { icon: <Phone />, label: "Telepon", value: SITE.phone, href: SITE.phoneHref },
     { icon: <Chat />, label: "WhatsApp", value: SITE.whatsapp, href: SITE.whatsappHref },
-    { icon: <Mail />, label: "Email", value: SITE.email, href: `mailto:${SITE.email}` },
+    { icon: <Mail />, label: "Email", value: SITE.email, href: SITE.emailHref },
     { icon: <Clock />, label: "Jam Kerja", value: SITE.hours },
   ];
   return (

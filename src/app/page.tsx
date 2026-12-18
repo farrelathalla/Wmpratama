@@ -5,14 +5,9 @@ import Insights, { type InsightItem } from "@/components/home/Insights";
 import ProductShowcase from "@/components/home/ProductShowcase";
 import WhatWeDo, { type WhatItem } from "@/components/home/WhatWeDo";
 import { ArrowRight } from "@/components/Icons";
-import { ABOUT, CATEGORIES, categoryLabel, firstParagraph, gallery, heroImages, posts, products, services, SITE, training } from "@/lib/content";
+import { ABOUT, CATEGORIES, categoryLabel, firstParagraph, gallery, HERO_SLIDES, heroImages, posts, products, services, SITE, training } from "@/lib/content";
 
-const slides: HeroSlide[] = [
-  { title: "Electrical and Instruments", desc: "Fire and Gas detector unit installation, test and commissioning.", image: heroImages[0] },
-  { title: "Industrial Gas Detector", desc: "Fixed and portable gas detector.", image: heroImages[1] },
-  { title: "Safety Training", desc: "Confined Space, Authorized Gas Tester, H2S safety awareness.", image: heroImages[2] },
-  { title: "Industrial Services", desc: "Spool Pipe fabrication, Rental Pressurized Welding Chamber, Chemical cleaning.", image: heroImages[3] },
-];
+const slides: HeroSlide[] = HERO_SLIDES;
 
 export default function HomePage() {
   const showcase = products.map((p) => ({

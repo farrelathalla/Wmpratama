@@ -16,7 +16,7 @@ export default function Footer() {
             <p><span>Address. {SITE.address}</span></p>
             <p>
               <span>Tel. <a href={SITE.phoneHref}>{SITE.phone}</a></span>
-              <span>Email. <a href={`mailto:${SITE.email}`}>{SITE.email}</a></span>
+              <span>Email. <a href={SITE.emailHref}>{SITE.email}</a></span>
             </p>
             <p><span>Hours. {SITE.hours}</span></p>
           </div>

@@ -37,7 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <a className="skip" href="#content">Skip to content</a>
-        <Header nav={NAV} search={SEARCH_INDEX} site={{ phone: SITE.phone, phoneHref: SITE.phoneHref, whatsapp: SITE.whatsapp, whatsappHref: SITE.whatsappHref, email: SITE.email }} />
+        <Header nav={NAV} search={SEARCH_INDEX} site={{ phone: SITE.phone, phoneHref: SITE.phoneHref, whatsapp: SITE.whatsapp, whatsappHref: SITE.whatsappHref, email: SITE.email, emailHref: SITE.emailHref }} />
         <main id="content">{children}</main>
         <Footer />
         <TopButton />

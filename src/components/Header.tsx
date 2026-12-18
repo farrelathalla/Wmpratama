@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { NavItem, SearchEntry } from "@/lib/content";
 import { Chat, Chevron, Close, Mail, Menu, Phone, Search } from "./Icons";
 
-type Site = { phone: string; phoneHref: string; whatsapp: string; whatsappHref: string; email: string };
+type Site = { phone: string; phoneHref: string; whatsapp: string; whatsappHref: string; email: string; emailHref: string };
 type SiteMapState = "closed" | "open" | "closing";
 
 export default function Header({ nav, search, site }: { nav: NavItem[]; search: SearchEntry[]; site: Site }) {
@@ -102,7 +102,7 @@ export default function Header({ nav, search, site }: { nav: NavItem[]; search: 
             <span className="line" />
             <a href={site.phoneHref}><Phone />{site.phone}</a>
             <span className="line" />
-            <a href={`mailto:${site.email}`}><Mail />{site.email}</a>
+            <a href={site.emailHref}><Mail />{site.email}</a>
           </div>
           <div className="hd-bot">
             <Link href="/" className="logo" aria-label="Winarto Mitra Pratama, home">
@@ -232,7 +232,7 @@ export default function Header({ nav, search, site }: { nav: NavItem[]; search: 
         <div className="mob-contact">
           <a href={site.whatsappHref} target="_blank" rel="noreferrer" tabIndex={mobileOpen ? 0 : -1}><Chat />{site.whatsapp}</a>
           <a href={site.phoneHref} tabIndex={mobileOpen ? 0 : -1}><Phone />{site.phone}</a>
-          <a href={`mailto:${site.email}`} tabIndex={mobileOpen ? 0 : -1}><Mail />{site.email}</a>
+          <a href={site.emailHref} tabIndex={mobileOpen ? 0 : -1}><Mail />{site.email}</a>
         </div>
       </div>
     </>
