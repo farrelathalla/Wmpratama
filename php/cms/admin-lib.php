@@ -379,7 +379,7 @@ function history(): array
 
 function restore_history(string $name, string $by): void
 {
-    if (!preg_match('/^[0-9]{8}-[0-9]{6}-[0-9a-f]{4}\.json$/', $name) || !is_file(DATA_DIR . '/history/' . $name)) {
+    if (!preg_match('/^[0-9]{8}-[0-9]{6}-[0-9]{6}-[0-9a-f]{4}\.json$/', $name) || !is_file(DATA_DIR . '/history/' . $name)) {
         throw new UserError('That version does not exist.');
     }
     $old = read_json(DATA_DIR . '/history/' . $name, []);

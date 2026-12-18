@@ -104,7 +104,8 @@ function save_content(array $content, string $by, string $summary): void
     $lock = fopen(DATA_DIR . '/content.lock', 'c');
     flock($lock, LOCK_EX);
     try {
-        $snapshot = DATA_DIR . '/history/' . gmdate('Ymd-His') . '-' . bin2hex(random_bytes(2)) . '.json';
+        // Sortable by name: UTC second + microseconds (several saves can share a second).
+        $snapshot = DATA_DIR . '/history/' . gmdate('Ymd-His') . sprintf('-%06d-', (int) (fmod(microtime(true), 1) * 1e6)) . bin2hex(random_bytes(2)) . '.json';
         if (is_file($file)) {
             ensure_dir(DATA_DIR . '/history');
             copy($file, $snapshot);
