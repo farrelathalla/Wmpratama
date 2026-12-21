@@ -37,12 +37,6 @@ const text = (id, label, value, opts = {}) => {
 const image = (path, label) => {
   if (path && !current.images.some((i) => i.path === path)) current.images.push({ path, label });
 };
-const blocks = (prefix, list) => {
-  list.forEach((b, i) => {
-    if (b.type === "list") b.items.forEach((item, j) => text(`${prefix}.${i}.items.${j}`, `List item ${j + 1}`, item));
-    else text(`${prefix}.${i}`, b.type === "h" || (b.text.length < 60 && b.text.endsWith("?")) ? "Heading" : "Paragraph", b.text);
-  });
-};
 
 // Home
 section("home-hero", "Home", "Hero slides", "/");
@@ -74,29 +68,12 @@ data.about.pillars.forEach((p, i) => text(`about.pillars.${i}.text`, p.title, p.
 image(catalog.hero[2], "Team photo (also hero slide 3)");
 image("/images/brand/about-illustration.webp", "Illustration");
 
-// Services and training
-for (const [kind, list, label] of [["services", catalog.services, "Services"], ["training", catalog.training, "Training"]]) {
-  for (const p of list) {
-    section(`${kind}-${p.slug}`, label, p.name, `/${kind}/${p.slug}`, `${kind}/${p.slug}`);
-    blocks(`${kind}.${p.slug}.blocks`, p.blocks);
-    p.images.forEach((src, i) => image(src, `Photo ${i + 1}`));
-  }
-}
+// Products, services, training and blog posts are collections, edited as a whole in the
+// admin panel (Products / Services / Training / Blog); their default content is written to
+// out/cms/collections.json below. Only the page texts around them are listed here.
 section("training-note", "Training", "In-house trainer note", "/training");
 text("trainingNote.label", "Label", data.trainingNote.label);
 text("trainingNote.text", "Text", data.trainingNote.text);
-
-// Products
-for (const p of catalog.products) {
-  section(`products-${p.slug}`, `Products: ${CATEGORIES[p.category]}`, p.model, `/products/${p.slug}`, `products/${p.slug}`);
-  text(`products.${p.slug}.type`, "Product type", p.type);
-  p.description.forEach((d, i) => text(`products.${p.slug}.description.${i}`, `Description ${i + 1}`, d));
-  p.features.forEach((f, i) => {
-    text(`products.${p.slug}.features.${i}.title`, `Feature ${i + 1} title`, f.title);
-    text(`products.${p.slug}.features.${i}.text`, `Feature ${i + 1} text`, f.text);
-  });
-  p.images.forEach((src, i) => image(src, `Photo ${i + 1}`));
-}
 
 // Gallery
 section("gallery", "Gallery", "Gallery", "/gallery", "gallery");
@@ -104,16 +81,6 @@ catalog.gallery.forEach((g, i) => {
   text(`gallery.${i}.title`, `Item ${i + 1} title`, g.title);
   image(g.image, g.kind === "video" ? `Item ${i + 1} video cover` : `Item ${i + 1} photo`);
 });
-
-// Blog
-for (const b of catalog.blog) {
-  section(`blog-${b.slug}`, "Blog", b.title, `/blog/${b.slug}`);
-  text(`blog.${b.slug}.title`, "Title", b.title);
-  text(`blog.${b.slug}.excerpt`, "Summary", b.excerpt);
-  blocks(`blog.${b.slug}.blocks`, b.blocks);
-  image(b.image, "Cover photo");
-  b.inlineImages.forEach((src, i) => image(src, `Illustration ${i + 1}`));
-}
 
 // The same text in two fields is one replacement on the site: tell the admin.
 const byValue = new Map();
@@ -125,9 +92,11 @@ const usage = new Map();
 for (const s of sections) for (const i of s.images) usage.set(i.path, [...(usage.get(i.path) ?? []), `${s.title}: ${i.label}`]);
 const walk = (dir) =>
   readdirSync(dir).flatMap((n) => (statSync(join(dir, n)).isDirectory() ? walk(join(dir, n)) : [join(dir, n)]));
+const COLLECTION_PHOTOS = /^\/images\/(products|services|training|blog)\//;
 const images = walk(join(OUT, "images"))
   .filter((f) => /\.(webp|jpe?g|png|gif|svg)$/i.test(f))
   .map((f) => "/" + relative(OUT, f).split("\\").join("/"))
+  .filter((p) => !COLLECTION_PHOTOS.test(p))
   .sort()
   .map((path) => ({ path, usedIn: usage.get(path) ?? [] }));
 
@@ -142,3 +111,15 @@ mkdirSync(join(OUT, "cms"), { recursive: true });
 const manifest = { generated: new Date().toISOString(), sections: sections.filter((s) => s.fields.length || s.images.length), images };
 writeFileSync(join(OUT, "cms", "manifest.json"), JSON.stringify(manifest, null, 1));
 console.log(`out/cms/manifest.json: ${sections.length} sections, ${ids.size} text fields, ${images.length} images`);
+
+// The collections as built: what the website shows until the admin panel changes them.
+const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
+const collections = {
+  hero: catalog.hero,
+  products: catalog.products.map((p) => pick(p, ["slug", "category", "model", "modelNote", "type", "description", "features", "images", "oldSlug"])),
+  services: catalog.services.map((p) => pick(p, ["slug", "name", "images", "blocks", "oldSlug", "formerSlugs"])),
+  training: catalog.training.map((p) => pick(p, ["slug", "name", "images", "blocks", "oldSlug"])),
+  blog: catalog.blog.map((p) => pick(p, ["slug", "title", "date", "image", "excerpt", "blocks", "inlineImages", "oldSlug"])),
+};
+writeFileSync(join(OUT, "cms", "collections.json"), JSON.stringify(collections, null, 1));
+console.log(`out/cms/collections.json: ${collections.products.length} products, ${collections.services.length} services, ${collections.training.length} training, ${collections.blog.length} posts`);

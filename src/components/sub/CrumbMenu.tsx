@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Chevron } from "@/components/Icons";
-import type { NavLink } from "@/lib/content";
+import type { NavLink } from "@/lib/shared";
 
 export default function CrumbMenu({ current, siblings }: { current: string; siblings: NavLink[] }) {
   const [open, setOpen] = useState(false);

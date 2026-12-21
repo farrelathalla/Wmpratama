@@ -3,14 +3,24 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { NavItem, SearchEntry } from "@/lib/content";
+import { buildNav, buildSearch, type NavItem, type SearchEntry } from "@/lib/shared";
 import { Chat, Chevron, Close, Mail, Menu, Phone, Search } from "./Icons";
 
 type Site = { phone: string; phoneHref: string; whatsapp: string; whatsappHref: string; email: string; emailHref: string };
 type SiteMapState = "closed" | "open" | "closing";
 
-export default function Header({ nav, search, site }: { nav: NavItem[]; search: SearchEntry[]; site: Site }) {
+export default function Header({ nav: builtNav, search: builtSearch, site }: { nav: NavItem[]; search: SearchEntry[]; site: Site }) {
   const pathname = usePathname();
+  // Menus and search start from the build (so the page hydrates as it was built), then follow
+  // the live collections, which the admin panel may have changed since.
+  const [nav, setNav] = useState(builtNav);
+  const [search, setSearch] = useState(builtSearch);
+  useEffect(() => {
+    const d = window.__WMP_DATA__;
+    if (!d) return;
+    setNav(buildNav(d.services, d.training));
+    setSearch(buildSearch(d));
+  }, []);
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");

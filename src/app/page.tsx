@@ -1,46 +1,26 @@
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import HeroSlider, { type HeroSlide } from "@/components/home/HeroSlider";
-import Insights, { type InsightItem } from "@/components/home/Insights";
+import Insights from "@/components/home/Insights";
 import ProductShowcase from "@/components/home/ProductShowcase";
-import WhatWeDo, { type WhatItem } from "@/components/home/WhatWeDo";
+import WhatWeDo from "@/components/home/WhatWeDo";
 import { ArrowRight } from "@/components/Icons";
-import { ABOUT, CATEGORIES, categoryLabel, firstParagraph, gallery, HERO_SLIDES, heroImages, posts, products, services, SITE, training } from "@/lib/content";
+import { InsightsLive, ShowcaseLive, WhatWeDoLive } from "@/components/live/HomeLive";
+import Live from "@/components/live/Live";
+import { ABOUT, CATEGORIES, gallery, galleryInsights, HERO_SLIDES, heroImages, postInsights, productCard, posts, products, services, SITE, training, whatItems } from "@/lib/content";
 
 const slides: HeroSlide[] = HERO_SLIDES;
 
 export default function HomePage() {
-  const showcase = products.map((p) => ({
-    slug: p.slug,
-    model: p.model,
-    type: p.type,
-    category: p.category,
-    categoryLabel: categoryLabel(p.category),
-    image: p.images[0],
-    blurb: p.description[0],
-  }));
-
-  const what: WhatItem[] = [
-    ...services.map((s) => ({ title: s.name, text: firstParagraph(s), image: s.images[0], href: `/services/${s.slug}` })),
-    ...training.map((t) => ({ title: `${t.name} Training`, text: firstParagraph(t), image: t.images[0], href: `/training/${t.slug}` })),
-  ];
-
-  const insights: InsightItem[] = [
-    ...posts.map((b) => ({ title: b.title, text: b.excerpt, meta: b.dateLabel, image: b.image, href: `/blog/${b.slug}` })),
-    ...gallery.map((g) => ({
-      title: g.title,
-      text: g.kind === "video" ? "Watch this training video from WMP." : "Documentation from WMP safety training.",
-      meta: g.kind === "video" ? "Video" : "Gallery",
-      image: g.image,
-      href: "/gallery",
-    })),
-  ];
+  // The sliders show the live collections (products, services, training, blog). What is built
+  // here is only their fallback in the static HTML, replaced as soon as the page runs.
+  const galleryItems = galleryInsights(gallery);
 
   return (
     <div className="home">
       <HeroSlider slides={slides} />
-      <ProductShowcase products={showcase} tabs={CATEGORIES} />
-      <WhatWeDo items={what} />
+      <Live fallback={<ProductShowcase products={products.map(productCard)} tabs={CATEGORIES} />}><ShowcaseLive /></Live>
+      <Live fallback={<WhatWeDo items={whatItems(services, training)} />}><WhatWeDoLive /></Live>
 
       <section className="sec-who">
         <div className="inner">
@@ -62,7 +42,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <Insights items={insights} />
+      <Live fallback={<Insights items={[...postInsights(posts), ...galleryItems]} />}><InsightsLive gallery={galleryItems} /></Live>
 
       <section className="sec-contact" style={{ backgroundImage: `linear-gradient(rgba(0,0,0,.76), rgba(0,0,0,.76)), url(${heroImages[4]})` }}>
         <div className="inner">

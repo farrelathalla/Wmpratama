@@ -1,14 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "@/components/Icons";
-import { useExtraPhotos } from "@/lib/cms";
 
-type Props = { images: string[]; alt: string; fit?: "cover" | "contain"; cmsKey?: string };
+type Props = { images: string[]; alt: string; fit?: "cover" | "contain" };
 
-export default function ImageViewer({ images: built, alt, fit = "cover", cmsKey }: Props) {
-  const extra = useExtraPhotos(cmsKey);
-  const images = useMemo(() => [...built, ...extra.map((p) => p.src)], [built, extra]);
+export default function ImageViewer({ images, alt, fit = "cover" }: Props) {
   const [index, setIndex] = useState(0);
   const [origin, setOrigin] = useState<string | null>(null);
   const go = (delta: number) => setIndex((i) => (i + delta + images.length) % images.length);
@@ -24,7 +21,7 @@ export default function ImageViewer({ images: built, alt, fit = "cover", cmsKey 
         onMouseLeave={() => setOrigin(null)}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img key={images[index]} src={images[index]} alt={`${alt}, image ${index + 1}`} style={{ objectFit: fit, transformOrigin: origin ?? "center" }} />
+        {images[index] && <img key={images[index]} src={images[index]} alt={`${alt}, image ${index + 1}`} style={{ objectFit: fit, transformOrigin: origin ?? "center" }} />}
       </div>
       {images.length > 1 && (
         <div className="viewer-thumbs">

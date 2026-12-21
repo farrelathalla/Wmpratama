@@ -1,14 +1,14 @@
 import Link from "next/link";
-import { firstParagraph, type NavLink, type Page } from "@/lib/content";
-import SubVisual from "./SubVisual";
+import { firstParagraph, type NavLink, type Page } from "@/lib/shared";
+import SubVisualView from "./SubVisualView";
 import TrainerNote, { type Note } from "./TrainerNote";
 
-type Props = { section: string; href: string; title: string; intro: string; pages: Page[]; siblings: NavLink[]; note?: Note };
+type Props = { banner: string; section: string; href: string; title: string; intro: string; pages: Page[]; siblings: NavLink[]; note?: Note };
 
-export default function IndexPage({ section, href, title, intro, pages, siblings, note }: Props) {
+export default function IndexPage({ banner, section, href, title, intro, pages, siblings, note }: Props) {
   return (
     <>
-      <SubVisual section={section} sectionHref={href} current={title} siblings={siblings} />
+      <SubVisualView banner={banner} section={section} sectionHref={href} current={title} siblings={siblings} />
       <div className="sub-wrap inner">
         <div className="sub-title">
           <h1 data-reveal>{title}</h1>

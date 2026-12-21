@@ -6,6 +6,9 @@ declare(strict_types=1);
 
 require dirname(__DIR__) . '/cms/bootstrap.php';
 require dirname(__DIR__) . '/cms/admin-lib.php';
+require dirname(__DIR__) . '/cms/engine.php';
+require dirname(__DIR__) . '/cms/collections.php';
+require dirname(__DIR__) . '/cms/admin-items.php';
 
 // X-Frame-Options and Referrer-Policy come from admin/.htaccess (CSP frame-ancestors covers hosts without mod_headers).
 header('X-Robots-Tag: noindex, nofollow');
@@ -79,6 +82,26 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             case 'move_extra':
                 move_extra((string) $_POST['key'], (string) $_POST['src'], (int) $_POST['dir'] < 0 ? -1 : 1, $by);
                 break;
+            case 'save_item':
+                $kind = (string) ($_POST['kind'] ?? '');
+                $slug = save_item($kind, (string) ($_POST['orig'] ?? ''), $_POST, $by);
+                flash('ok', empty($_POST['visible']) ? 'Saved. It is hidden from the website until you tick "Show on the website".' : 'Saved. It is live on the website.');
+                go('p=item&kind=' . rawurlencode($kind) . '&slug=' . rawurlencode($slug));
+                // no break
+            case 'delete_item':
+                delete_item((string) $_POST['kind'], (string) $_POST['slug'], $by);
+                flash('ok', 'Removed from the website. History still has it, if you need it back.');
+                go('p=items&kind=' . rawurlencode((string) $_POST['kind']));
+                // no break
+            case 'move_item':
+                $to = (string) ($_POST['to'] ?? '');
+                move_item((string) $_POST['kind'], (string) $_POST['slug'], in_array($to, ['top', 'bottom'], true) ? $to : ((int) $to < 0 ? -1 : 1), $by);
+                break;
+            case 'hide_item':
+            case 'show_item':
+                set_item_hidden((string) $_POST['kind'], (string) $_POST['slug'], $action === 'hide_item', $by);
+                flash('ok', $action === 'hide_item' ? 'Hidden from the website.' : 'Shown on the website again.');
+                break;
             case 'restore_history':
                 restore_history((string) $_POST['file'], $by);
                 flash('ok', 'The website is back to that version.');
@@ -140,6 +163,18 @@ if ($page === 'section' && !isset(sections()[(string) ($_GET['id'] ?? '')])) {
     flash('error', 'That page does not exist.');
     go();
 }
+$kind = (string) ($_GET['kind'] ?? '');
+if (in_array($page, ['items', 'item'], true) && !is_kind($kind)) {
+    go();
+}
+$editing = null;
+if ($page === 'item' && isset($_GET['slug'])) {
+    $editing = admin_item($kind, (string) $_GET['slug']);
+    if (!$editing) {
+        flash('error', 'That item does not exist (any more).');
+        go('p=items&kind=' . rawurlencode($kind));
+    }
+}
 ob_start();
 switch ($page) {
     case 'login':
@@ -150,6 +185,14 @@ switch ($page) {
         $s = section((string) ($_GET['id'] ?? ''));
         $title = $s['title'];
         view_section($s, $content);
+        break;
+    case 'items':
+        $title = KINDS[$kind]['label'];
+        view_items($kind);
+        break;
+    case 'item':
+        $title = $editing ? item_name($kind, $editing) : 'New ' . KINDS[$kind]['one'];
+        view_item($kind, $editing);
         break;
     case 'photos':
         $title = 'All photos';
@@ -172,7 +215,7 @@ switch ($page) {
         view_home($content);
 }
 $body = ob_get_clean();
-layout($title, $body, $user, $page);
+layout($title, $body, $user, in_array($page, ['items', 'item'], true) ? "items:$kind" : $page);
 
 // ------------------------------------------------------------------ views
 
@@ -182,6 +225,10 @@ function layout(string $title, string $body, ?array $user, string $page): void
     unset($_SESSION['flash']);
     $nav = [
         'home' => 'Dashboard',
+        'items:products' => 'Products',
+        'items:services' => 'Services',
+        'items:training' => 'Training',
+        'items:blog' => 'Blog',
         'photos' => 'All photos',
         'history' => 'History',
         'users' => 'Admins',
@@ -195,8 +242,8 @@ function layout(string $title, string $body, ?array $user, string $page): void
 <meta name="robots" content="noindex, nofollow">
 <title><?= e($title) ?> · WMP Admin</title>
 <link rel="icon" href="/icon.png">
-<link rel="stylesheet" href="/admin/admin.css?v=1">
-<script src="/admin/admin.js?v=1" defer></script>
+<link rel="stylesheet" href="/admin/admin.css?v=2">
+<script src="/admin/admin.js?v=2" defer></script>
 </head>
 <body class="<?= $user ? 'app' : 'auth' ?>">
 <?php if ($user) : ?>
@@ -204,7 +251,7 @@ function layout(string $title, string $body, ?array $user, string $page): void
   <a class="brand" href="/admin/"><img src="/images/brand/logo.webp" alt="" width="62" height="32"><span>Website admin</span></a>
   <nav>
     <?php foreach ($nav as $key => $label) : ?>
-      <a href="/admin/<?= $key === 'home' ? '' : '?p=' . $key ?>"<?= $page === $key ? ' aria-current="page"' : '' ?>><?= e($label) ?></a>
+      <a href="/admin/<?= $key === 'home' ? '' : '?p=' . str_replace('items:', 'items&amp;kind=', $key) ?>"<?= $page === $key ? ' aria-current="page"' : '' ?>><?= e($label) ?></a>
     <?php endforeach; ?>
     <a href="/" target="_blank" rel="noopener">View website ↗</a>
   </nav>
@@ -268,11 +315,20 @@ function view_home(array $content): void
     ?>
 <div class="intro">
   <h1>Website content</h1>
-  <p>Pick a page to change its texts or photos. Changes go live on <a href="/" target="_blank" rel="noopener">wmpratama.co.id</a> as soon as you save them, and every change can be undone from <a href="/admin/?p=history">History</a>.</p>
+  <p>Pick a list or a page to change its texts or photos. Changes go live on <a href="/" target="_blank" rel="noopener">wmpratama.co.id</a> as soon as you save them, and every change can be undone from <a href="/admin/?p=history">History</a>.</p>
   <?php if ($content['updated']) : ?>
     <p class="muted">Last change: <?= e(when($content['updated'])) ?> by <?= e($content['updatedBy']) ?>.</p>
   <?php endif; ?>
 </div>
+<section class="card">
+  <h2>Products, services, training and blog</h2>
+  <p class="muted">Add, change, hide or remove items. New items get their own page on the website and appear in the lists, menus and search.</p>
+  <ul class="kinds">
+    <?php $all = collections($content); foreach (KINDS as $k => $info) : $n = count(visible_items($all[$k])); $hidden = count($all[$k]) - $n; ?>
+      <li><a href="/admin/?p=items&amp;kind=<?= e($k) ?>"><?= e($info['label']) ?></a> <span class="meta"><?= $n ?> on the website<?= $hidden ? " · $hidden hidden" : '' ?></span></li>
+    <?php endforeach; ?>
+  </ul>
+</section>
 <div class="groups">
   <?php foreach ($groups as $group => $list) : ?>
     <section class="card">
@@ -553,5 +609,202 @@ function view_users(array $me): void
     <button type="submit" class="btn primary">Add admin</button>
   </form>
 </section>
+<?php
+}
+
+function item_meta_line(string $kind, array $i): string
+{
+    switch ($kind) {
+        case 'products':
+            return (CATEGORIES[$i['category'] ?? ''] ?? '') . ' · ' . ($i['type'] ?? '');
+        case 'blog':
+            return date_label((string) ($i['date'] ?? ''));
+        default:
+            return first_paragraph(clean_blocks($i['blocks'] ?? []));
+    }
+}
+
+function item_action(string $kind, string $slug, string $action, string $label, array $extra = [], string $class = 'link', string $confirm = ''): void
+{
+    ?><form method="post"<?= $confirm !== '' ? ' data-confirm="' . e($confirm) . '"' : '' ?>>
+  <?= csrf_field() ?><input type="hidden" name="action" value="<?= e($action) ?>"><input type="hidden" name="back" value="p=items&amp;kind=<?= e($kind) ?>">
+  <input type="hidden" name="kind" value="<?= e($kind) ?>"><input type="hidden" name="slug" value="<?= e($slug) ?>">
+  <?php foreach ($extra as $k => $v) : ?><input type="hidden" name="<?= e($k) ?>" value="<?= e($v) ?>"><?php endforeach; ?>
+  <button type="submit" class="<?= e($class) ?>"><?= e($label) ?></button>
+</form><?php
+}
+
+function view_items(string $kind): void
+{
+    $info = KINDS[$kind];
+    $items = collections()[$kind];
+    $last = count($items) - 1;
+    ?>
+<div class="intro row">
+  <div>
+    <h1><?= e($info['label']) ?></h1>
+    <p>The order here is the order on the website<?= $kind === 'products' ? ' (product list, home page slider and menus)' : ($kind === 'blog' ? '' : ' (list page, home page and menu)') ?>. Hidden items stay here but are not on the website.</p>
+  </div>
+  <a class="btn primary" href="/admin/?p=item&amp;kind=<?= e($kind) ?>">+ Add <?= e($info['one']) ?></a>
+</div>
+<section class="card">
+  <?php if (!$items) : ?>
+    <p class="muted">Nothing here yet.</p>
+  <?php else : ?>
+  <table class="table items">
+    <thead><tr><th></th><th><?= e($info['title']) ?></th><th>On the website</th><th>Order</th><th></th></tr></thead>
+    <tbody>
+    <?php foreach ($items as $n => $i) : $slug = (string) $i['slug']; $img = item_image($kind, $i); $hidden = !empty($i['hidden']); ?>
+      <tr<?= $hidden ? ' class="is-hidden"' : '' ?>>
+        <td class="thumb-cell"><?php if ($img !== '') : ?><img src="<?= e($img) ?>" alt="" loading="lazy"><?php endif; ?></td>
+        <td>
+          <a class="item-name" href="/admin/?p=item&amp;kind=<?= e($kind) ?>&amp;slug=<?= e(rawurlencode($slug)) ?>"><?= e(item_name($kind, $i)) ?></a>
+          <span class="meta clamp"><?= e(item_meta_line($kind, $i)) ?></span>
+        </td>
+        <td>
+          <?php if ($hidden) : ?><span class="pill">hidden</span><?php else : ?><a href="/<?= e($kind) ?>/<?= e(rawurlencode($slug)) ?>" target="_blank" rel="noopener">/<?= e($kind) ?>/<?= e($slug) ?> ↗</a><?php endif; ?>
+        </td>
+        <td><div class="inline order">
+          <?php if ($n > 0) { item_action($kind, $slug, 'move_item', '↑', ['to' => '-1'], 'link', ''); } ?>
+          <?php if ($n < $last) { item_action($kind, $slug, 'move_item', '↓', ['to' => '1'], 'link', ''); } ?>
+          <?php if ($n > 1) { item_action($kind, $slug, 'move_item', 'Top', ['to' => 'top'], 'link', ''); } ?>
+        </div></td>
+        <td><div class="inline">
+          <a class="link" href="/admin/?p=item&amp;kind=<?= e($kind) ?>&amp;slug=<?= e(rawurlencode($slug)) ?>">Edit</a>
+          <?php item_action($kind, $slug, $hidden ? 'show_item' : 'hide_item', $hidden ? 'Show' : 'Hide'); ?>
+          <?php item_action($kind, $slug, 'delete_item', 'Remove', [], 'link danger', 'Remove "' . item_name($kind, $i) . '" from the website? (History keeps a copy.)'); ?>
+        </div></td>
+      </tr>
+    <?php endforeach; ?>
+    </tbody>
+  </table>
+  <?php endif; ?>
+</section>
+<?php
+}
+
+/** Kept photos with position and remove controls, then the upload box. */
+function photo_editor(string $field, array $photos, string $label, string $hint): void
+{
+    ?>
+<section class="card">
+  <h2><?= e($label) ?></h2>
+  <p class="muted"><?= e($hint) ?></p>
+  <?php if ($photos) : ?>
+    <div class="photos">
+      <?php foreach ($photos as $n => $src) : ?>
+        <figure class="photo">
+          <a href="<?= e($src) ?>" target="_blank" rel="noopener" class="thumb"><img src="<?= e($src) ?>" alt="" loading="lazy"></a>
+          <figcaption>
+            <input type="hidden" name="<?= e($field) ?>_src[<?= $n ?>]" value="<?= e($src) ?>">
+            <label class="inline-label">Position <input type="number" name="<?= e($field) ?>_pos[<?= $n ?>]" value="<?= $n + 1 ?>" min="1" step="1" class="pos"></label>
+            <label class="check"><input type="checkbox" name="<?= e($field) ?>_del[<?= $n ?>]" value="1"> Remove this photo</label>
+          </figcaption>
+        </figure>
+      <?php endforeach; ?>
+    </div>
+  <?php endif; ?>
+  <label class="upload-new">Add photos (JPG, PNG or WebP; you can pick several)<input type="file" name="<?= e($field) ?>_new[]" accept="image/jpeg,image/png,image/webp" multiple></label>
+</section>
+<?php
+}
+
+function view_item(string $kind, ?array $item): void
+{
+    $info = KINDS[$kind];
+    $new = $item === null;
+    $item = $item ?? ['hidden' => false];
+    $slug = (string) ($item['slug'] ?? '');
+    $back = 'p=items&amp;kind=' . e($kind);
+    ?>
+<p class="crumbs"><a href="/admin/">Dashboard</a> › <a href="/admin/?<?= $back ?>"><?= e($info['label']) ?></a></p>
+<div class="intro row">
+  <h1><?= $new ? 'New ' . e($info['one']) : e(item_name($kind, $item)) ?></h1>
+  <?php if (!$new && empty($item['hidden'])) : ?><a class="btn" href="/<?= e($kind) ?>/<?= e(rawurlencode($slug)) ?>" target="_blank" rel="noopener">View on the website ↗</a><?php endif; ?>
+</div>
+
+<form method="post" enctype="multipart/form-data" class="item-form" data-dirty-guard>
+  <?= csrf_field() ?>
+  <input type="hidden" name="action" value="save_item">
+  <input type="hidden" name="kind" value="<?= e($kind) ?>">
+  <input type="hidden" name="orig" value="<?= e($slug) ?>">
+  <input type="hidden" name="back" value="<?= $new ? 'p=item&amp;kind=' . e($kind) : 'p=item&amp;kind=' . e($kind) . '&amp;slug=' . e(rawurlencode($slug)) ?>">
+
+  <section class="card">
+    <h2>Texts</h2>
+    <div class="stack">
+    <?php if ($kind === 'products') : ?>
+      <div class="two">
+        <label>Model (shown as the product name)<input type="text" name="model" value="<?= e($item['model'] ?? '') ?>" maxlength="120" required placeholder="e.g. SP-SGT-L"></label>
+        <label>Category<select name="category" required>
+          <?php foreach (CATEGORIES as $id => $label) : ?><option value="<?= e($id) ?>"<?= ($item['category'] ?? '') === $id ? ' selected' : '' ?>><?= e($label) ?></option><?php endforeach; ?>
+        </select></label>
+      </div>
+      <label>Product type<input type="text" name="type" value="<?= e($item['type'] ?? '') ?>" maxlength="200" required placeholder="e.g. Maintainable Single Gas Detector with Backlight"></label>
+      <label>Model note <span class="opt">(optional, shown in brackets after the model)</span><input type="text" name="modelNote" value="<?= e($item['modelNote'] ?? '') ?>" maxlength="60" placeholder="e.g. Pump"></label>
+      <label>Description <span class="opt">(each line is a paragraph; the first one is also the short text in the product list)</span>
+        <textarea name="description" rows="8"><?= e(implode("\n\n", str_list($item['description'] ?? []))) ?></textarea></label>
+      <label>Key features <span class="opt">(one per line: "Title: explanation", or just a title)</span>
+        <textarea name="features" rows="8" placeholder="Enhanced Alarm System: Visual, audible (95 dB) and vibration alarms.&#10;Replaceable Sensor and Battery"><?= e(features_to_text(is_array($item['features'] ?? null) ? $item['features'] : [])) ?></textarea></label>
+    <?php elseif ($kind === 'blog') : ?>
+      <label>Title<input type="text" name="title" value="<?= e($item['title'] ?? '') ?>" maxlength="200" required></label>
+      <label>Date<input type="date" name="date" value="<?= e($item['date'] ?? gmdate('Y-m-d')) ?>" required></label>
+      <label>Summary <span class="opt">(shown in the blog list and on Google)</span><textarea name="excerpt" rows="3" maxlength="600" required><?= e($item['excerpt'] ?? '') ?></textarea></label>
+      <label>Article<textarea name="content" rows="16"><?= e(blocks_to_text($item['blocks'] ?? [])) ?></textarea></label>
+      <?php content_help(); ?>
+    <?php else : ?>
+      <label>Name<input type="text" name="name" value="<?= e($item['name'] ?? '') ?>" maxlength="120" required placeholder="<?= $kind === 'services' ? 'e.g. Spool Pipe Fabrication' : 'e.g. Confined Space' ?>"></label>
+      <label>Content <span class="opt">(the first paragraph longer than a line is also the short text in lists)</span><textarea name="content" rows="16"><?= e(blocks_to_text($item['blocks'] ?? [])) ?></textarea></label>
+      <?php content_help(); ?>
+    <?php endif; ?>
+    </div>
+  </section>
+
+  <?php if ($kind === 'blog') : ?>
+    <section class="card">
+      <h2>Cover photo</h2>
+      <?php if (!empty($item['image'])) : ?><p><a href="<?= e($item['image']) ?>" target="_blank" rel="noopener"><img class="cover-now" src="<?= e($item['image']) ?>" alt=""></a></p><?php endif; ?>
+      <label class="upload-new"><?= empty($item['image']) ? 'Choose the cover photo' : 'Replace the cover photo' ?><input type="file" name="cover_new" accept="image/jpeg,image/png,image/webp"<?= empty($item['image']) ? ' required' : '' ?>></label>
+    </section>
+    <?php photo_editor('inlineImages', str_list($item['inlineImages'] ?? []), 'Photos in the article', 'Shown below the text. Optional.'); ?>
+  <?php else : ?>
+    <?php photo_editor('images', str_list($item['images'] ?? []), 'Photos', 'The first photo is the one in lists and on the home page. Change the position numbers to reorder. At least one photo is needed.'); ?>
+  <?php endif; ?>
+
+  <section class="card">
+    <h2>Publishing</h2>
+    <div class="stack">
+      <label>Web address <span class="opt">(letters, numbers and dashes; leave empty to make it from the name)</span>
+        <span class="slug"><span>wmpratama.co.id/<?= e($kind) ?>/</span><input type="text" name="slug" value="<?= e($slug) ?>" maxlength="80"></span></label>
+      <?php if (!$new) : ?><p class="hint">If you change it, the old address keeps working and leads to the new one.</p><?php endif; ?>
+      <label class="check"><input type="checkbox" name="visible" value="1"<?= empty($item['hidden']) ? ' checked' : '' ?>> Show on the website</label>
+    </div>
+  </section>
+  <div class="actions sticky"><button type="submit" class="btn primary"><?= $new ? 'Add ' . e($info['one']) : 'Save changes' ?></button> <a class="btn" href="/admin/?<?= $back ?>">Cancel</a></div>
+</form>
+
+<?php if (!$new) : ?>
+<section class="card danger-zone">
+  <h2>Remove</h2>
+  <p class="muted">Takes it off the website. History keeps a copy, so it can be brought back.</p>
+  <?php item_action($kind, $slug, 'delete_item', 'Remove this ' . $info['one'], [], 'btn danger', 'Remove "' . item_name($kind, $item) . '" from the website?'); ?>
+</section>
+<?php endif; ?>
+<?php
+}
+
+function content_help(): void
+{
+    ?>
+<details class="hint">
+  <summary>How to write headings and lists</summary>
+  <p>Each line is a paragraph. Start a line with <code>## </code> for a heading and with <code>- </code> for a list item:</p>
+  <pre>## What is Chemical Cleaning?
+Chemical cleaning uses targeted chemical solutions to dissolve scale and fouling.
+
+## Course content
+- Recognition of confined spaces
+- Emergency procedures</pre>
+</details>
 <?php
 }

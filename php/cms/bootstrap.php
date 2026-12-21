@@ -6,7 +6,8 @@
 //   public_html/cms/        this code + manifest.json (written by the build)
 //   public_html/admin/      the admin panel
 //   public_html/uploads/cms photos uploaded in the admin (never touched by a deploy)
-//   ../wmp-cms/             data, outside the web root: users.json, content.json, history/, cache/
+//   ../wmp-cms/             data, outside the web root: users.json, content.json (texts, photos and
+//                           the collections), history/, cache/
 
 declare(strict_types=1);
 
@@ -83,7 +84,9 @@ function content_file(): string
  * The client's edits:
  *   text[fieldId]   = {from, to}   from = the original text when the edit was made
  *   images[path]    = {to}         path = original /images/... file, to = /uploads/cms/... file
- *   extra[key]      = [{src, title}]  photos added to a page gallery (products/x, services/x, gallery)
+ *   extra[key]      = [{src, title}]  photos added to a page gallery (gallery)
+ *   collections     = {products, services, training, blog} the whole set once the admin changed
+ *                     one of them (see collections.php); null = as built
  */
 function load_content(): array
 {
@@ -92,6 +95,7 @@ function load_content(): array
         'text' => is_array($c['text'] ?? null) ? $c['text'] : [],
         'images' => is_array($c['images'] ?? null) ? $c['images'] : [],
         'extra' => is_array($c['extra'] ?? null) ? $c['extra'] : [],
+        'collections' => is_array($c['collections'] ?? null) ? $c['collections'] : null,
         'updated' => $c['updated'] ?? null,
         'updatedBy' => $c['updatedBy'] ?? null,
     ];

@@ -1,18 +1,13 @@
 import type { Metadata } from "next";
-import IndexPage from "@/components/sub/IndexPage";
-import { services } from "@/lib/content";
+import Live from "@/components/live/Live";
+import PageIndexLive from "@/components/live/PageIndexLive";
 
 export const metadata: Metadata = { title: "Services", description: "Spool pipe fabrication, chemical cleaning and pressurized welding chamber services from WMP." };
 
 export default function ServicesPage() {
   return (
-    <IndexPage
-      section="Services"
-      href="/services"
-      title="Our Services"
-      intro="We are here for Our Clients"
-      pages={services}
-      siblings={services.map((s) => ({ label: s.name, href: `/services/${s.slug}` }))}
-    />
+    <Live region="index-services">
+      <PageIndexLive kind="services" section="Services" title="Our Services" intro="We are here for Our Clients" />
+    </Live>
   );
 }

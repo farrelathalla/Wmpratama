@@ -5,23 +5,24 @@ Changes are live as soon as they are saved; no rebuild or deploy is involved.
 
 ## For the client
 
-- **Dashboard** lists every page: hero slides, contact details, about, each service, training
-  and product, the gallery and the blog. Open one to change its photos and texts.
+- **Products / Services / Training / Blog**: add, edit, hide, reorder and remove items. Each
+  item gets its own page (`/products/<address>` ...) and shows up in the lists, the menus, the
+  search, the home page sliders and the sitemap. Photos are uploaded in the item's form (the
+  first one is the one in lists); the web address is made from the name unless typed in, and
+  renaming it keeps the old address working (301). Hidden items stay in the admin only.
+- **Dashboard** also lists the fixed pages: hero slides, contact details, about, the trainer
+  note and the gallery. Open one to change its photos and texts.
 - **Photos**: *Replace…* uploads a JPG, PNG or WebP. It is shrunk in the browser, then
   re-encoded to WebP (max 2400 px) on the server. *Restore original* puts the old one back.
   A photo used on several pages changes everywhere (the page says where it is used).
-- **Added photos** (products, services, training, gallery): extra photos shown after the
-  existing ones in the photo viewer or the gallery. Can be reordered and removed.
+- **Added photos** (gallery): extra photos shown after the existing gallery items.
 - **Texts**: edit and press *Save texts*. Clearing a field brings back the original wording.
-  A text that appears in several places (for example a feature title shared by products)
-  changes in all of them; the form says so.
-- **History**: every save keeps the version before it. *Go back to this* restores all texts
-  and photos of that moment, including the original website.
+- **History**: every save keeps the version before it. *Go back to this* restores all texts,
+  photos and items of that moment, including the original website.
 - **Admins** / **My account**: add or remove admins, reset their passwords, change your own.
 
-What the panel cannot do (needs a code change and a deploy): add or remove products, services,
-training or blog posts; rename them (product models and page names are not editable because they
-also drive menus and URLs); change the layout or the menu.
+What the panel cannot do (needs a code change and a deploy): add product categories (Portable /
+Fixed are fixed), add other kinds of pages, change the layout or the menu.
 
 ## How it works
 
@@ -47,6 +48,42 @@ so React never sees a mismatch:
 - **Added photos**: injected as `window.__WMP_CMS__`; `ImageViewer` and `GalleryGrid` append
   them after mounting (`src/lib/cms.ts`).
 
+The payloads are not left at their public paths: the build moves every `.txt` into
+`out/cms/rsc/` and `serve.php` reads them from there. The client's host (DomaiNesia) puts an
+nginx front before Apache that serves any **existing** static file such as `.txt` itself,
+without reading `.htaccess`; a payload left in place would reach visitors without the edits
+(the page loads edited, then flips back to the original text after an in-site click). For the
+same reason the deploy removes the previous build before extracting the new one. The live
+server runs **PHP 7.4**: keep `php/` free of PHP 8-only syntax and functions (`php -l` with 7.4).
+
+### Collections (products, services, training, blog)
+
+These are not fixed slots in the built pages, so they work differently from the texts:
+
+- **Data**: the build writes the catalog (`src/data/catalog.json`) to `cms/collections.json`.
+  The first time the admin saves an item, the whole set is copied into `content.json`
+  `collections` and from then on **the admin's copy wins**: a later change to `catalog.json` in
+  the code does not reach the live site (edit it in the admin, or remove `collections` from
+  `content.json` to go back to the build's catalog).
+- **Browser**: every page gets `<script src="/cms/data.php?v=<hash>">` first thing in `<head>`
+  (blocking, cached forever per version), which sets `window.__WMP_DATA__` (`src/lib/live.ts`).
+  Components that show collections sit inside `<Live>` (`src/components/live/`): its
+  `<ClientOnly>` reads the search params, so the static export renders only the fallback there,
+  marked for client rendering (`<!--$!-->`), and React renders the real content from the live
+  data instead of hydrating. The header starts with the build's menu and switches to the live
+  one after mount (the dropdowns are hidden, so nothing visibly changes).
+- **HTML for search engines and the first paint**: the fallback is
+  `<div data-wmp-region="name"></div>`, which `php/cms/render.php` replaces with the same markup
+  rendered in PHP from the live data. Keep it in step with the React components when changing
+  them (a difference only shows until React takes over). The home page sliders instead use
+  their build-time rendering as fallback.
+- **Detail pages**: built once per kind, for the slug `wmp-template`, with `__WMP_TITLE__`,
+  `__WMP_DESC__` and `__WMP_IMAGE__` as metadata (`TEMPLATE_META`). The build moves the HTML to
+  `cms/tpl/<kind>.html`; `serve.php` serves it (and its payloads under
+  `cms/rsc/<kind>/wmp-template*`) for every visible item, replacing the slug and the tokens in
+  the HTML and the payload. Unknown or hidden items are 404; old addresses of renamed items 301.
+- `/sitemap.xml` (`cms/sitemap.php`) lists the fixed pages and every visible item.
+
 Rendered pages are cached in `~/wmp-cms/cache/` per file and edit version. If anything fails,
 the page is served exactly as built.
 
@@ -58,9 +95,13 @@ text in the code, the old edit no longer matches and is ignored: the code wins.
 | Path | What |
 |---|---|
 | `php/cms/serve.php` | Front controller for `.html` / `.txt` (also maps Next 16's dotted segment prefetch names onto the exported folders) |
-| `php/cms/engine.php` | Applies edits to HTML and flight payloads |
+| `php/cms/engine.php` | Applies edits to HTML and flight payloads, fills in templates and regions, adds the data script |
 | `php/cms/bootstrap.php` | Paths, JSON storage (atomic writes, history, audit log) |
 | `php/cms/admin-lib.php` | Accounts, sessions, CSRF, login throttling, uploads (GD), saving edits |
+| `php/cms/collections.php` | Collections: defaults, the admin's copy, public data, helpers |
+| `php/cms/render.php` | PHP markup of the `<Live>` regions |
+| `php/cms/admin-items.php` | Adding, editing, ordering, hiding, removing items |
+| `php/cms/data.php`, `sitemap.php` | `window.__WMP_DATA__` and `/sitemap.xml` |
 | `php/cms/cli.php` | `php cms/cli.php user:add <email> <name> <password>`, `user:password`, `user:list`, `check` |
 | `php/admin/` | The panel (`index.php`, `admin.css`, `admin.js`) |
 | `scripts/cms-manifest.mjs` | Writes `out/cms/manifest.json` from `src/data/catalog.json` and `site.json` |

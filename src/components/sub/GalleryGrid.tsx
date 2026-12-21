@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Close, Play, Plus } from "@/components/Icons";
 import { useExtraPhotos } from "@/lib/cms";
-import type { GalleryItem } from "@/lib/content";
+import type { GalleryItem } from "@/lib/shared";
 
 const FILTERS = [
   { id: "all", label: "All" },

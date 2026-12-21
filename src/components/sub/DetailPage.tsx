@@ -1,21 +1,21 @@
 import Link from "next/link";
 import { ArrowRight } from "@/components/Icons";
-import { firstParagraph, type NavLink, type Page } from "@/lib/content";
+import { firstParagraph, type NavLink, type Page } from "@/lib/shared";
 import Blocks from "./Blocks";
 import ImageViewer from "./ImageViewer";
-import SubVisual from "./SubVisual";
+import SubVisualView from "./SubVisualView";
 import TrainerNote, { type Note } from "./TrainerNote";
 
-type Props = { page: Page; section: string; sectionHref: string; badge: string; siblings: NavLink[]; related: (Page & { href: string })[]; note?: Note; cmsKey?: string };
+type Props = { page: Page; banner: string; section: string; sectionHref: string; badge: string; siblings: NavLink[]; related: (Page & { href: string })[]; note?: Note };
 
-export default function DetailPage({ page, section, sectionHref, badge, siblings, related, note, cmsKey }: Props) {
+export default function DetailPage({ page, banner, section, sectionHref, badge, siblings, related, note }: Props) {
   return (
     <>
-      <SubVisual section={section} sectionHref={sectionHref} current={page.name} siblings={siblings} />
+      <SubVisualView banner={banner} section={section} sectionHref={sectionHref} current={page.name} siblings={siblings} />
       <div className="sub-wrap inner">
         <div className="sub-title"><p className="h" data-reveal>{section}</p></div>
         <article className="thumb-wrap" data-reveal>
-          <ImageViewer images={page.images} alt={page.name} cmsKey={cmsKey} />
+          <ImageViewer images={page.images} alt={page.name} />
           <div className="thumb-info">
             <span className="badge">{badge}</span>
             <h1>{page.name}</h1>

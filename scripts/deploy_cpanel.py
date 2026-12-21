@@ -8,9 +8,11 @@ What it does:
   1. zips out/ (incl. .htaccess, admin/, cms/)
   2. signs in, creates a temporary API token (cPanel binds sessions to the client IP, which
      changes between requests on some connections; the token does not care)
-  3. uploads the zip to the home folder, extracts it over public_html, deletes the zip.
-     Untouched: uploads/ (admin photos), .well-known/, cgi-bin/, the Search Console file,
-     and ~/wmp-cms (admin accounts and edits, outside the web root)
+  3. uploads the zip to the home folder, removes the previous build from public_html (a stale
+     file left at a public path would be served as is: the host's nginx front serves static
+     files without reading .htaccess), extracts the zip there, deletes the zip.
+     Untouched: uploads/ (admin photos), dot folders (.well-known/), cgi-bin/, the Search
+     Console file (google*.html), and ~/wmp-cms (admin accounts and edits, outside the web root)
   4. --admin-email: creates ~/wmp-cms/users.json with that admin if it does not exist yet
      (password from WMP_ADMIN_PASSWORD, hashed with the local PHP's password_hash)
   5. revokes the token and checks the home page and /admin
@@ -118,6 +120,16 @@ def build_zip():
     return path
 
 
+def is_kept(name):
+    return (name.startswith(".") and name != ".htaccess") or name in ("cgi-bin", "uploads") or (name.startswith("google") and name.endswith(".html"))
+
+
+def clear_build(api, docroot):
+    for f in retry(lambda: api.uapi("Fileman", "list_files", dir=docroot, show_hidden=1)):
+        if not is_kept(f["file"]):
+            retry(lambda: api.api2("Fileman", "fileop", op="unlink", sourcefiles=f"{docroot}/{f['file']}", doubledecode=0))
+
+
 def users_json(email, name, password):
     php = os.environ.get("PHP", "php")
     code = "echo password_hash(stream_get_contents(STDIN), PASSWORD_DEFAULT);"
@@ -141,6 +153,8 @@ def main():
     try:
         print("upload ...")
         retry(lambda: api.upload(zpath, HOME))
+        print("remove the previous build ...")
+        clear_build(api, f"{HOME}/public_html")
         print("extract into public_html ...")
         retry(lambda: api.api2("Fileman", "fileop", op="extract", sourcefiles=f"{HOME}/wmp-deploy.zip", destfiles=f"{HOME}/public_html", doubledecode=0))
         retry(lambda: api.api2("Fileman", "fileop", op="unlink", sourcefiles=f"{HOME}/wmp-deploy.zip", doubledecode=0))

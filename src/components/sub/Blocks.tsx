@@ -1,4 +1,4 @@
-import type { Block } from "@/lib/content";
+import type { Block } from "@/lib/shared";
 
 const isHeading = (b: Block) => b.type === "h" || (b.type === "p" && !!b.text && b.text.length < 60 && b.text.endsWith("?"));
 

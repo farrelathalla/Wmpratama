@@ -383,7 +383,7 @@ function restore_history(string $name, string $by): void
         throw new UserError('That version does not exist.');
     }
     $old = read_json(DATA_DIR . '/history/' . $name, []);
-    $content = ['text' => $old['text'] ?? [], 'images' => $old['images'] ?? [], 'extra' => $old['extra'] ?? []];
+    $content = ['text' => $old['text'] ?? [], 'images' => $old['images'] ?? [], 'extra' => $old['extra'] ?? [], 'collections' => $old['collections'] ?? null];
     save_content($content, $by, 'Went back to the version of ' . ($old['updated'] ?? $name));
 }
 
